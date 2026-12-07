@@ -1,0 +1,3280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>My Active for Life Plan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Calm, accessible coaching workbook styling with mobile-first touch targets and safe-area support */
+    :root {
+      --bg-warm: #f8f6f2;
+      --navy-header: #1e3a5f;
+      --teal-accent: #0f766e;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-warm);
+      color: #1e293b;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 2.5rem;
+      }
+    }
+
+    /* Prevent iOS Safari auto-zoom on form controls & enforce 44px minimum touch targets */
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea {
+      font-size: 16px !important;
+      min-height: 44px;
+    }
+
+    @media (min-width: 640px) {
+      input[type="text"],
+      input[type="email"],
+      input[type="date"],
+      input[type="number"],
+      input[type="url"],
+      select,
+      textarea {
+        font-size: 15px !important;
+      }
+    }
+
+    button,
+    [role="button"],
+    .touch-target {
+      min-height: 44px;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      accent-color: #0f766e;
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      min-height: 36px;
+      accent-color: #0f766e;
+      cursor: pointer;
+    }
+
+    /* Sticky mobile bottom bar with safe-area padding */
+    .mobile-sticky-bar {
+      padding-bottom: calc(0.65rem + env(safe-area-inset-bottom));
+    }
+
+    /* Highlight live coach scribing mode */
+    .mode-coach-live #workbookView {
+      border-top: 4px solid #0f766e;
+      border-radius: 1rem;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+        padding-bottom: 0 !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-teal-100 selection:text-teal-900">
+  <div id="app" class="max-w-5xl mx-auto px-3.5 sm:px-6 py-4 sm:py-8">
+
+    <!-- TOP HEADER -->
+    <header class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-8 mb-5 sm:mb-6 print-card">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div class="min-w-0">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-teal-50 text-teal-800 border border-teal-200/80 mb-3">
+            No Google Sign-In Required &bull; Saved Automatically on This Device
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1e3a5f]">
+            My Active for Life Plan
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
+            Personal workspace for Active for Life. Bring to every coaching session.<br class="hidden sm:inline" />
+            <span class="font-medium text-slate-700">Onboarding &rarr; Build Your Habits &rarr; Weekly Progress Reports &rarr; Daily Steps Back From The Edge &rarr; Keep Building</span>
+          </p>
+        </div>
+
+        <!-- View Switcher Tabs -->
+        <div class="no-print grid grid-cols-2 sm:flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200 w-full sm:w-auto shrink-0">
+          <button
+            id="tabWorkbookBtn"
+            type="button"
+            onclick="switchView('workbook')"
+            class="px-4 py-2 rounded-lg text-sm font-semibold transition bg-white text-teal-900 shadow-sm cursor-pointer"
+          >
+            Workbook
+          </button>
+          <button
+            id="tabSummaryBtn"
+            type="button"
+            onclick="switchView('summary')"
+            class="px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer"
+          >
+            Summary View
+          </button>
+        </div>
+      </div>
+
+      <!-- Status & Primary Actions -->
+      <div class="no-print mt-5 pt-5 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div id="statusBanner" role="status" aria-live="polite" class="flex items-center gap-2.5 text-sm text-slate-700 bg-stone-50 border border-stone-200/80 rounded-xl px-3.5 py-2.5">
+          <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+          <span id="statusText">Ready. Your work saves automatically in this browser.</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto">
+          <button
+            id="headerSyncBtn"
+            type="button"
+            onclick="sendToCoach()"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 active:bg-teal-900 transition shadow-sm cursor-pointer"
+          >
+            Send to Coach
+          </button>
+          <button
+            type="button"
+            onclick="confirmResetForm()"
+            class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 bg-white hover:bg-stone-100 border border-stone-300 transition cursor-pointer"
+          >
+            Reset Form
+          </button>
+        </div>
+      </div>
+
+      <!-- Who Is Typing / Session Mode Switcher -->
+      <div class="no-print mt-4 pt-4 border-t border-stone-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Who Is Typing / Session Mode
+          </span>
+          <p id="sessionModeHint" class="text-xs text-slate-600 mt-0.5">
+            Coachee is filling in their own plan directly.
+          </p>
+        </div>
+
+        <div role="group" aria-label="Who Is Typing / Session Mode" class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-1.5 bg-stone-100 p-1 rounded-xl border border-stone-200">
+          <button
+            id="modeCoacheeBtn"
+            type="button"
+            onclick="setSessionMode('Coachee Typing')"
+            aria-pressed="true"
+            class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-teal-900 shadow-sm cursor-pointer text-center"
+          >
+            Coachee Typing
+          </button>
+          <button
+            id="modeCoachLiveBtn"
+            type="button"
+            onclick="setSessionMode('Coach Typing (Live with Coachee)')"
+            aria-pressed="false"
+            class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer text-center"
+          >
+            Coach Typing (Live with Coachee)
+          </button>
+          <button
+            id="modeSharedBtn"
+            type="button"
+            onclick="setSessionMode('Shared / Co-Editing')"
+            aria-pressed="false"
+            class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer text-center"
+          >
+            Shared / Co-Editing
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- WORKBOOK VIEW -->
+    <main id="workbookView" class="space-y-5 sm:space-y-6">
+
+      <!-- SECTION 1: SESSION SETUP (Always Visible) -->
+      <section class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 print-card">
+        <div class="border-b border-stone-100 pb-4 mb-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 1</span>
+          <h2 class="text-lg sm:text-xl font-bold text-[#1e3a5f] mt-0.5">Session Setup</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+          <div>
+            <label for="coacheeName" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              This plan belongs to (Coachee Name): <span class="text-rose-600">*</span>
+            </label>
+            <input
+              id="coacheeName"
+              type="text"
+              required
+              placeholder="Enter coachee name"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            />
+          </div>
+
+          <div>
+            <label for="coacheeEmail" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Coachee Email (Unique ID):
+            </label>
+            <input
+              id="coacheeEmail"
+              type="email"
+              autocomplete="email"
+              placeholder="coachee@example.com"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            />
+          </div>
+
+          <div>
+            <label for="coachName" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              My coach: <span class="text-rose-600">*</span>
+            </label>
+            <input
+              id="coachName"
+              type="text"
+              required
+              placeholder="Enter coach name"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            />
+          </div>
+
+          <div>
+            <label for="sessionDate" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Session / Entry Date: <span class="text-rose-600">*</span>
+            </label>
+            <input
+              id="sessionDate"
+              type="date"
+              required
+              onchange="recalculateProgramWeek(false)"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            />
+          </div>
+        </div>
+
+        <!-- Stage Navigation Selector -->
+        <div class="pt-4 border-t border-stone-100">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2.5">
+            <label for="stageSelect" class="block text-sm font-semibold text-slate-800">
+              What would you like to fill in today? <span class="text-rose-600">*</span>
+            </label>
+            <label class="no-print inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-teal-800 cursor-pointer select-none">
+              <input id="showAllSectionsToggle" type="checkbox" onchange="toggleShowAllSections()" />
+              <span>Show All Sections at Once</span>
+            </label>
+          </div>
+
+          <!-- Dropdown for compact mobile selection -->
+          <select
+            id="stageSelect"
+            onchange="handleStageChange(this.value)"
+            class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 font-medium text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20 mb-3"
+          >
+            <option value="Onboarding & Baseline Plan">Onboarding &amp; Baseline Plan</option>
+            <option value="Weekly Progress Report">Weekly Progress Report</option>
+            <option value="Active For Life Index Check-In">Active For Life Index Check-In</option>
+            <option value="Habit Update / New Habit">Habit Update / New Habit</option>
+            <option value="Progress & Reflections">Progress &amp; Reflections</option>
+            <option value="Coaching Journal Entry">Coaching Journal Entry</option>
+            <option value="Keep Building (12-Week Review)">Keep Building (12-Week Review)</option>
+          </select>
+
+          <!-- Quick Stage Pills -->
+          <div id="stagePills" class="no-print flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- OPTIONAL COACH LIVE NOTES & PROMPTS PANEL (Shown in Coach Typing or Shared mode) -->
+      <section id="coachLivePanel" class="hidden bg-teal-50/60 rounded-2xl border border-teal-200 shadow-sm p-5 sm:p-7 print-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-[#1e3a5f]">Coach Live Notes &amp; Prompts</h2>
+          <span id="activeModeBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-white text-teal-900 border border-teal-200">
+            Coach Typing (Live with Coachee)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="coachLiveNotes" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Coach Live Session Notes:
+            </label>
+            <textarea
+              id="coachLiveNotes"
+              rows="3"
+              placeholder="Capture key points, wording, or observations during the session..."
+              class="w-full rounded-xl border border-teal-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+          <div>
+            <label for="coachPrompts" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Coach Prompts &amp; Follow-Up Questions:
+            </label>
+            <textarea
+              id="coachPrompts"
+              rows="3"
+              placeholder="Prompts or gentle next-step questions to revisit..."
+              class="w-full rounded-xl border border-teal-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- WEEKLY PROGRESS REPORT SECTION                                        -->
+      <!-- ===================================================================== -->
+      <section id="section-weekly-progress" data-stage="Weekly Progress Report" class="stage-section hidden space-y-5 sm:space-y-6">
+        <div class="bg-[#1e3a5f] text-white rounded-2xl px-5 py-4 sm:px-7 sm:py-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-200">Weekly Check-In</span>
+          <h2 class="text-xl sm:text-2xl font-bold mt-0.5">WEEKLY PROGRESS REPORT</h2>
+          <p class="text-sm text-slate-200 mt-1">
+            Quick weekly reflection aligned with your cohort's Day 1 start date.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 print-card space-y-6">
+          <!-- Cohort Day 1 & Program Week Calculator -->
+          <div class="rounded-xl border border-teal-200 bg-teal-50/40 p-4 sm:p-5 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="cohortStartDate" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Cohort Start Date (Day 1 of Week 1):
+                </label>
+                <div class="flex items-center gap-2">
+                  <input
+                    id="cohortStartDate"
+                    type="date"
+                    onchange="handleCohortStartDateChange()"
+                    class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 disabled:bg-stone-100 disabled:text-slate-700 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+                  />
+                  <button
+                    id="toggleCohortDateLockBtn"
+                    type="button"
+                    onclick="toggleCohortStartDateLock()"
+                    class="hidden shrink-0 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 bg-white hover:bg-stone-100 border border-stone-300 transition cursor-pointer"
+                  >
+                    Change
+                  </button>
+                </div>
+                <p id="cohortStartDateLockHint" class="text-xs text-slate-600 mt-1">
+                  Day 1 of your cohort is Week 1 (Days 1–7 = Week 1, Days 8–14 = Week 2, etc.).
+                </p>
+              </div>
+
+              <div>
+                <label for="programWeekSelect" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Program Week for This Report:
+                </label>
+                <select
+                  id="programWeekSelect"
+                  onchange="handleProgramWeekOverride()"
+                  class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 font-semibold text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+                >
+                  <!-- Populated Week 1 through Week 24 -->
+                </select>
+                <div class="flex items-center justify-between gap-2 mt-1">
+                  <span id="calculatedWeekBadge" class="text-xs font-medium text-teal-900">
+                    Calculated: Week 1
+                  </span>
+                  <button
+                    id="autoSyncWeekBtn"
+                    type="button"
+                    onclick="recalculateProgramWeek(true)"
+                    class="hidden text-xs font-semibold text-teal-800 underline hover:text-teal-950 cursor-pointer"
+                  >
+                    Use calculated week
+                  </button>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-teal-200/80 bg-white p-3.5 flex flex-col justify-center">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal-800">Current Week Status</span>
+                <p id="weeklyNudgeMessage" class="text-sm text-slate-800 mt-1 leading-snug">
+                  Set your <strong>Cohort Start Date (Day 1)</strong> to automatically match your entry date to Week 1, Week 2, and beyond.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q1 & Q2: Habit Days (0-7) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label for="weeklyCapacityDays" class="text-sm font-semibold text-slate-800">
+                  On how many days this week did you complete your capacity building habit?
+                </label>
+                <span id="weeklyCapacityDaysBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-900 shrink-0">
+                  0 / 7 days
+                </span>
+              </div>
+              <select
+                id="weeklyCapacityDays"
+                onchange="updateDaysBadge('weeklyCapacityDays', 'weeklyCapacityDaysBadge')"
+                class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 font-medium text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              >
+                <option value="">Select days (0–7)...</option>
+                <option value="0">0 days</option>
+                <option value="1">1 day</option>
+                <option value="2">2 days</option>
+                <option value="3">3 days</option>
+                <option value="4">4 days</option>
+                <option value="5">5 days</option>
+                <option value="6">6 days</option>
+                <option value="7">7 days</option>
+              </select>
+            </div>
+
+            <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label for="weeklyHealthDays" class="text-sm font-semibold text-slate-800">
+                  On how many days this week did you complete your health building habit?
+                </label>
+                <span id="weeklyHealthDaysBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-900 shrink-0">
+                  0 / 7 days
+                </span>
+              </div>
+              <select
+                id="weeklyHealthDays"
+                onchange="updateDaysBadge('weeklyHealthDays', 'weeklyHealthDaysBadge')"
+                class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 font-medium text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              >
+                <option value="">Select days (0–7)...</option>
+                <option value="0">0 days</option>
+                <option value="1">1 day</option>
+                <option value="2">2 days</option>
+                <option value="3">3 days</option>
+                <option value="4">4 days</option>
+                <option value="5">5 days</option>
+                <option value="6">6 days</option>
+                <option value="7">7 days</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Q3: Trust in Body (0-10) -->
+          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="weeklyBodyTrust" class="text-sm font-semibold text-slate-800">
+                Today, how much do you trust your body to achieve the goals that matter to you?
+              </label>
+              <span id="weeklyBodyTrustBadge" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-900">
+                5 / 10
+              </span>
+            </div>
+            <input
+              id="weeklyBodyTrust"
+              type="range"
+              min="0"
+              max="10"
+              step="1"
+              value="5"
+              oninput="updateSliderBadge('weeklyBodyTrust', 'weeklyBodyTrustBadge')"
+              class="w-full"
+            />
+            <div class="flex justify-between text-xs text-slate-500 mt-1">
+              <span>0</span>
+              <span>5</span>
+              <span>10</span>
+            </div>
+          </div>
+
+          <!-- Q4, Q5, Q6, Q7: Weekly Reflections & Help -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="weeklyWentWell" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                What went well this week?
+              </label>
+              <textarea
+                id="weeklyWentWell"
+                rows="3"
+                placeholder="Share what worked well or felt encouraging this week..."
+                class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="weeklyGotInWay" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                What got in the way?
+              </label>
+              <textarea
+                id="weeklyGotInWay"
+                rows="3"
+                placeholder="Any schedule shifts, energy dips, or friction..."
+                class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="weeklyMostProudOf" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                What are you most proud of this week?
+              </label>
+              <textarea
+                id="weeklyMostProudOf"
+                rows="3"
+                placeholder="A moment of effort, resilience, or follow-through..."
+                class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="weeklyHelpNeeded" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Is there anything you'd like help with?
+              </label>
+              <textarea
+                id="weeklyHelpNeeded"
+                rows="3"
+                placeholder="Let your coach know where support or tweaking would help..."
+                class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Q8: Video Coaching Call Request (Yes / No) + Conditional Call Topic -->
+          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 sm:p-5 space-y-4">
+            <div>
+              <span class="block text-sm font-semibold text-slate-800 mb-2.5">
+                Would you like to request a video coaching call this week?
+              </span>
+              <div role="radiogroup" aria-label="Would you like to request a video coaching call this week?" class="grid grid-cols-2 gap-3 max-w-md">
+                <button
+                  id="callRequestYesBtn"
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  onclick="setVideoCallRequest('Yes')"
+                  class="touch-target px-4 py-2.5 rounded-xl text-sm font-semibold border border-stone-300 bg-white text-slate-800 hover:bg-stone-100 transition cursor-pointer"
+                >
+                  Yes
+                </button>
+                <button
+                  id="callRequestNoBtn"
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  onclick="setVideoCallRequest('No')"
+                  class="touch-target px-4 py-2.5 rounded-xl text-sm font-semibold border border-stone-300 bg-white text-slate-800 hover:bg-stone-100 transition cursor-pointer"
+                >
+                  No
+                </button>
+              </div>
+            </div>
+
+            <!-- Conditional follow-up shown only when "Yes" is selected -->
+            <div id="videoCallTopicWrap" class="hidden pt-2 border-t border-stone-200/80">
+              <label for="videoCallTopics" class="block text-sm font-semibold text-[#1e3a5f] mb-1.5">
+                Can you give us an idea would you like to cover in our call?
+              </label>
+              <textarea
+                id="videoCallTopics"
+                rows="3"
+                placeholder="Share any topics, questions, or habit adjustments you'd like to focus on..."
+                class="w-full rounded-xl border border-teal-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 2: ONBOARDING & BASELINE PLAN                                 -->
+      <!-- ===================================================================== -->
+      <div id="section-onboarding" data-stage="Onboarding & Baseline Plan" class="stage-section space-y-5 sm:space-y-6">
+        <div class="bg-[#1e3a5f] text-white rounded-2xl px-5 py-4 sm:px-7 sm:py-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-200">Section 2</span>
+          <h2 class="text-xl sm:text-2xl font-bold mt-0.5">Onboarding &amp; Baseline Plan</h2>
+        </div>
+
+        <!-- 2.1 MY FUTURE GOALS - GOAL 1, GOAL 2, GOAL 3 -->
+        <div id="futureGoalsContainer" class="space-y-5">
+          <!-- Dynamically generated for Goal 1, Goal 2, and Goal 3 -->
+        </div>
+
+        <!-- 2.2 MY ACTIVE FOR LIFE INDEX -->
+        <section class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 print-card">
+          <div class="border-b border-stone-100 pb-4 mb-5">
+            <h3 class="text-lg font-bold text-[#1e3a5f]">MY ACTIVE FOR LIFE INDEX</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Enter your score from 0 to 100 for each domain below. Each domain stands individually (there is no combined total score).
+            </p>
+          </div>
+
+          <div id="activeForLifeScoresContainer" class="space-y-4 mb-6">
+            <!-- Dynamically generated 0-100 number + slider inputs for Balance, Movement, Leg Strength, Grip, Stamina -->
+          </div>
+
+          <!-- My Priority Domain(s) -->
+          <div class="pt-4 border-t border-stone-100 mb-5">
+            <span class="block text-sm font-semibold text-slate-800 mb-2.5">
+              My Priority Domain(s)
+            </span>
+            <div id="priorityDomainsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <!-- Checkboxes for Balance, Movement, Leg Strength, Grip, Stamina -->
+            </div>
+          </div>
+
+          <!-- Open reflections on physical capacity -->
+          <div class="space-y-4">
+            <div>
+              <label for="capacityNoticeMost" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                What I notice most about my physical capacity right now:
+              </label>
+              <textarea
+                id="capacityNoticeMost"
+                rows="3"
+                placeholder="Write what you notice day-to-day..."
+                class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="capacityImproveFirst" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                The one thing I would most like to improve first is:
+              </label>
+              <textarea
+                id="capacityImproveFirst"
+                rows="3"
+                placeholder="Write the single priority you want to improve first..."
+                class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              ></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2.3 MY FIRST CAPACITY BUILDING HABIT -->
+        <section class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 print-card">
+          <div class="border-b border-stone-100 pb-4 mb-5">
+            <h3 class="text-lg font-bold text-[#1e3a5f]">MY FIRST CAPACITY BUILDING HABIT</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="firstCapDomain" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Capacity Domain I am addressing:
+              </label>
+              <select
+                id="firstCapDomain"
+                class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              >
+                <option value="Balance">Balance</option>
+                <option value="Movement">Movement</option>
+                <option value="Leg Strength">Leg Strength</option>
+                <option value="Grip">Grip</option>
+                <option value="Stamina">Stamina</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="firstCapAnchor" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Capacity Habit Anchor - After / While I...
+              </label>
+              <select
+                id="firstCapAnchor"
+                data-anchor-select="true"
+                onchange="toggleOtherAnchorInput('firstCapAnchor', 'firstCapAnchorOtherWrap')"
+                class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              ></select>
+              <div id="firstCapAnchorOtherWrap" class="hidden mt-2">
+                <input
+                  id="firstCapAnchorOther"
+                  type="text"
+                  placeholder="Describe your custom anchor..."
+                  class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-slate-900 focus:bg-white focus:border-teal-600 focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <label for="firstCapHabit" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Capacity Habit - I will...
+            </label>
+            <input
+              id="firstCapHabit"
+              type="text"
+              placeholder="I will..."
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            />
+          </div>
+
+          <!-- Success Ladder -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+            <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+              <label for="firstCapGotIt" class="block text-sm font-bold text-slate-800 mb-1.5">
+                Capacity Success Ladder - GOT IT
+              </label>
+              <input
+                id="firstCapGotIt"
+                type="text"
+                placeholder="Minimum baseline step"
+                class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+              />
+            </div>
+
+            <div class="rounded-xl border border-teal-200 bg-teal-50/50 p-4">
+              <label for="firstCapNailedIt" class="block text-sm font-bold text-teal-950">
+                Capacity Success Ladder - NAILED IT
+              </label>
+              <p class="text-xs text-teal-800 mt-0.5 mb-2">
+                (Feeling good target) &mdash; What feels achievable on a good day?
+              </p>
+              <input
+                id="firstCapNailedIt"
+                type="text"
+                placeholder="Feeling good target"
+                class="w-full rounded-lg border border-teal-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+              />
+            </div>
+
+            <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4">
+              <label for="firstCapSmashedIt" class="block text-sm font-bold text-amber-950">
+                Capacity Success Ladder - SMASHED IT
+              </label>
+              <p class="text-xs text-amber-900/80 mt-0.5 mb-2">
+                (Stretch option) &mdash; What's the highest level you could do without overload?
+              </p>
+              <input
+                id="firstCapSmashedIt"
+                type="text"
+                placeholder="Stretch option without overload"
+                class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Confidence 0-10 -->
+          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="firstCapConfidence" class="text-sm font-semibold text-slate-800">
+                Confidence keeping Capacity habit going (0-10)
+              </label>
+              <span id="firstCapConfidenceBadge" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-900">
+                7 / 10
+              </span>
+            </div>
+            <input
+              id="firstCapConfidence"
+              type="range"
+              min="0"
+              max="10"
+              step="1"
+              value="7"
+              oninput="updateSliderBadge('firstCapConfidence', 'firstCapConfidenceBadge')"
+              class="w-full"
+            />
+            <div class="flex justify-between text-xs text-slate-500 mt-1">
+              <span>0</span>
+              <span>5</span>
+              <span>10</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2.4 MY FIRST HEALTH BUILDING HABIT -->
+        <section class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 print-card">
+          <div class="border-b border-stone-100 pb-4 mb-5">
+            <h3 class="text-lg font-bold text-[#1e3a5f]">MY FIRST HEALTH BUILDING HABIT</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="firstHealthDomain" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Health Domain I am addressing:
+              </label>
+              <select
+                id="firstHealthDomain"
+                class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              >
+                <option value="Nutrition">Nutrition</option>
+                <option value="Sleep">Sleep</option>
+                <option value="Stress">Stress</option>
+                <option value="Recovery">Recovery</option>
+                <option value="Body Composition">Body Composition</option>
+                <option value="Relationships">Relationships</option>
+                <option value="Purpose">Purpose</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="firstHealthAnchor" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Health Habit Anchor - After / While I...
+              </label>
+              <select
+                id="firstHealthAnchor"
+                data-anchor-select="true"
+                onchange="toggleOtherAnchorInput('firstHealthAnchor', 'firstHealthAnchorOtherWrap')"
+                class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              ></select>
+              <div id="firstHealthAnchorOtherWrap" class="hidden mt-2">
+                <input
+                  id="firstHealthAnchorOther"
+                  type="text"
+                  placeholder="Describe your custom anchor..."
+                  class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-slate-900 focus:bg-white focus:border-teal-600 focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <label for="firstHealthHabit" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Health Habit - I will...
+            </label>
+            <input
+              id="firstHealthHabit"
+              type="text"
+              placeholder="I will..."
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            />
+          </div>
+
+          <!-- Success Ladder -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+            <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+              <label for="firstHealthGotIt" class="block text-sm font-bold text-slate-800 mb-1.5">
+                Health Success Ladder - GOT IT
+              </label>
+              <input
+                id="firstHealthGotIt"
+                type="text"
+                placeholder="Minimum baseline step"
+                class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+              />
+            </div>
+
+            <div class="rounded-xl border border-teal-200 bg-teal-50/50 p-4">
+              <label for="firstHealthNailedIt" class="block text-sm font-bold text-teal-950">
+                Health Success Ladder - NAILED IT
+              </label>
+              <p class="text-xs text-teal-800 mt-0.5 mb-2">
+                (Feeling good target) &mdash; What feels achievable on a good day?
+              </p>
+              <input
+                id="firstHealthNailedIt"
+                type="text"
+                placeholder="Feeling good target"
+                class="w-full rounded-lg border border-teal-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+              />
+            </div>
+
+            <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4">
+              <label for="firstHealthSmashedIt" class="block text-sm font-bold text-amber-950">
+                Health Success Ladder - SMASHED IT
+              </label>
+              <p class="text-xs text-amber-900/80 mt-0.5 mb-2">
+                (Stretch option) &mdash; What's the highest level you could do without overload?
+              </p>
+              <input
+                id="firstHealthSmashedIt"
+                type="text"
+                placeholder="Stretch option without overload"
+                class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Confidence 0-10 -->
+          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="firstHealthConfidence" class="text-sm font-semibold text-slate-800">
+                Confidence keeping Health habit going (0-10)
+              </label>
+              <span id="firstHealthConfidenceBadge" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-900">
+                7 / 10
+              </span>
+            </div>
+            <input
+              id="firstHealthConfidence"
+              type="range"
+              min="0"
+              max="10"
+              step="1"
+              value="7"
+              oninput="updateSliderBadge('firstHealthConfidence', 'firstHealthConfidenceBadge')"
+              class="w-full"
+            />
+            <div class="flex justify-between text-xs text-slate-500 mt-1">
+              <span>0</span>
+              <span>5</span>
+              <span>10</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2.5 MY ACTIVE FOR LIFE COMMITMENT -->
+        <section class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 print-card">
+          <div class="border-b border-stone-100 pb-4 mb-5">
+            <h3 class="text-lg font-bold text-[#1e3a5f]">MY ACTIVE FOR LIFE COMMITMENT</h3>
+          </div>
+
+          <div class="mb-5">
+            <span class="block text-sm font-semibold text-slate-800 mb-3">
+              I commit to the following principles:
+            </span>
+            <div id="commitmentPrinciplesContainer" class="space-y-2.5">
+              <!-- Populated with the commitment principles -->
+            </div>
+          </div>
+
+          <div class="max-w-md">
+            <label for="commitmentSigned" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Signed:
+            </label>
+            <input
+              id="commitmentSigned"
+              type="text"
+              placeholder="Type your full name to sign"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            />
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 2B: ACTIVE FOR LIFE INDEX CHECK-IN (REPEAT SCORES OVER TIME)  -->
+      <!-- ===================================================================== -->
+      <section id="section-index-checkin" data-stage="Active For Life Index Check-In" class="stage-section hidden space-y-5 sm:space-y-6">
+        <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 print-card">
+          <div class="border-b border-stone-100 pb-4 mb-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Repeat Score Check-In</span>
+            <h2 class="text-xl font-bold text-[#1e3a5f] mt-0.5">ACTIVE FOR LIFE INDEX CHECK-IN</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Log updated 0–100 scores across each domain over time. Each domain stands individually (no total score) and syncs with your plan.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+            <div>
+              <label for="checkinMilestone" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Check-In Milestone / Context:
+              </label>
+              <select
+                id="checkinMilestone"
+                onchange="toggleCheckinMilestoneOther()"
+                class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              >
+                <option value="Baseline">Baseline</option>
+                <option value="6-Week Check-In">6-Week Check-In</option>
+                <option value="12-Week Check-In" selected>12-Week Check-In</option>
+                <option value="6-Month Check-In">6-Month Check-In</option>
+                <option value="Annual Check-In">Annual Check-In</option>
+                <option value="Other">Other</option>
+              </select>
+              <div id="checkinMilestoneOtherWrap" class="hidden mt-2">
+                <input
+                  id="checkinMilestoneOther"
+                  type="text"
+                  placeholder="Describe check-in milestone..."
+                  class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-slate-900 focus:bg-white focus:border-teal-600 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-teal-100 bg-teal-50/40 p-3.5 flex items-center">
+              <p class="text-xs sm:text-sm text-teal-950 leading-relaxed">
+                <strong>Tip:</strong> Tap <strong>Send to Coach</strong> when finished to record a dated entry in your coach's sheet and add a snapshot below.
+              </p>
+            </div>
+          </div>
+
+          <!-- Synced 0-100 Domain Score Inputs -->
+          <div id="checkinActiveForLifeScoresContainer" class="space-y-4 mb-6">
+            <!-- Dynamically generated synced 0-100 inputs for Balance, Movement, Leg Strength, Grip, Stamina -->
+          </div>
+
+          <!-- Synced Priority Domain(s) right now -->
+          <div class="pt-4 border-t border-stone-100 mb-5">
+            <span class="block text-sm font-semibold text-slate-800 mb-2.5">
+              My Priority Domain(s) Right Now:
+            </span>
+            <div id="checkinPriorityDomainsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <!-- Synced checkboxes for Balance, Movement, Leg Strength, Grip, Stamina -->
+            </div>
+          </div>
+
+          <!-- Brief Check-In Notes -->
+          <div class="mb-5">
+            <label for="checkinNotes" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Brief Check-In Notes (what feels stronger, steadier, or needs attention):
+            </label>
+            <textarea
+              id="checkinNotes"
+              rows="3"
+              placeholder="Note what feels stronger, steadier, or where you want to focus next..."
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+
+          <!-- Local Snapshot + Send Actions -->
+          <div class="no-print flex flex-wrap items-center gap-2.5 pt-4 border-t border-stone-100">
+            <button
+              type="button"
+              onclick="sendToCoach()"
+              class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 active:bg-teal-900 transition shadow-sm cursor-pointer"
+            >
+              Send to Coach
+            </button>
+            <button
+              type="button"
+              onclick="logLocalScoreSnapshot()"
+              class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-semibold text-teal-900 bg-teal-50 hover:bg-teal-100 border border-teal-200 transition cursor-pointer"
+            >
+              Log Snapshot Locally
+            </button>
+          </div>
+        </div>
+
+        <!-- My Score History on This Device -->
+        <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 print-card">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-4 border-b border-stone-100">
+            <div>
+              <h3 class="text-lg font-bold text-[#1e3a5f]">My Score History on This Device</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                Saved automatically each time you click <strong>Send to Coach</strong> or <strong>Log Snapshot Locally</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div id="checkinScoreHistoryTableWrap" class="overflow-x-auto">
+            <!-- Rendered dynamically by renderScoreHistoryTables() -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 3: MY HABIT UPDATE TEMPLATE                                   -->
+      <!-- ===================================================================== -->
+      <section id="section-habit-update" data-stage="Habit Update / New Habit" class="stage-section hidden bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 print-card">
+        <div class="border-b border-stone-100 pb-4 mb-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 3</span>
+          <h2 class="text-xl font-bold text-[#1e3a5f] mt-0.5">MY HABIT UPDATE TEMPLATE</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div>
+            <label for="updateHabitType" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Habit Type:
+            </label>
+            <select
+              id="updateHabitType"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            >
+              <option value="">Select habit type...</option>
+              <option value="Capacity Building">Capacity Building</option>
+              <option value="Health Building">Health Building</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="updateDomain" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Domain:
+            </label>
+            <select
+              id="updateDomain"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            >
+              <option value="Capacity: Balance">Capacity: Balance</option>
+              <option value="Capacity: Movement">Capacity: Movement</option>
+              <option value="Capacity: Leg Strength">Capacity: Leg Strength</option>
+              <option value="Capacity: Grip">Capacity: Grip</option>
+              <option value="Capacity: Stamina">Capacity: Stamina</option>
+              <option value="Health: Nutrition">Health: Nutrition</option>
+              <option value="Health: Sleep">Health: Sleep</option>
+              <option value="Health: Stress">Health: Stress</option>
+              <option value="Health: Recovery">Health: Recovery</option>
+              <option value="Health: Body Composition">Health: Body Composition</option>
+              <option value="Health: Relationships">Health: Relationships</option>
+              <option value="Health: Purpose">Health: Purpose</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="updateDateStarted" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Date Habit Started:
+            </label>
+            <input
+              id="updateDateStarted"
+              type="date"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+          <div>
+            <label for="updateAnchor" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Habit Anchor - After / While I...
+            </label>
+            <select
+              id="updateAnchor"
+              data-anchor-select="true"
+              onchange="toggleOtherAnchorInput('updateAnchor', 'updateAnchorOtherWrap')"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></select>
+            <div id="updateAnchorOtherWrap" class="hidden mt-2">
+              <input
+                id="updateAnchorOther"
+                type="text"
+                placeholder="Describe your custom anchor..."
+                class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-slate-900 focus:bg-white focus:border-teal-600 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="updateHabitFormula" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              My Habit - I will...
+            </label>
+            <input
+              id="updateHabitFormula"
+              type="text"
+              placeholder="I will..."
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            />
+          </div>
+        </div>
+
+        <!-- Success Ladder -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+            <label for="updateGotIt" class="block text-sm font-bold text-slate-800 mb-1.5">
+              Success Ladder - GOT IT
+            </label>
+            <input
+              id="updateGotIt"
+              type="text"
+              placeholder="Minimum baseline step"
+              class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+            />
+          </div>
+
+          <div class="rounded-xl border border-teal-200 bg-teal-50/50 p-4">
+            <label for="updateNailedIt" class="block text-sm font-bold text-teal-950">
+              Success Ladder - NAILED IT
+            </label>
+            <p class="text-xs text-teal-800 mt-0.5 mb-2">
+              (Feeling good target) &mdash; What feels achievable on a good day?
+            </p>
+            <input
+              id="updateNailedIt"
+              type="text"
+              placeholder="Feeling good target"
+              class="w-full rounded-lg border border-teal-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+            />
+          </div>
+
+          <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4">
+            <label for="updateSmashedIt" class="block text-sm font-bold text-amber-950">
+              Success Ladder - SMASHED IT
+            </label>
+            <p class="text-xs text-amber-900/80 mt-0.5 mb-2">
+              (Stretch option) &mdash; What's the highest level you could do without overload?
+            </p>
+            <input
+              id="updateSmashedIt"
+              type="text"
+              placeholder="Stretch option without overload"
+              class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <label for="updatePersonalNotes" class="block text-sm font-semibold text-slate-800 mb-1.5">
+            My Personal Notes &amp; Things to Remember:
+          </label>
+          <textarea
+            id="updatePersonalNotes"
+            rows="3"
+            placeholder="Write any personal notes, cues, or things to remember..."
+            class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+          ></textarea>
+        </div>
+
+        <!-- Confidence 0-10 -->
+        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label for="updateConfidence" class="text-sm font-semibold text-slate-800">
+              How confident do I feel about keeping this habit going? (0-10)
+            </label>
+            <span id="updateConfidenceBadge" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-900">
+              7 / 10
+            </span>
+          </div>
+          <input
+            id="updateConfidence"
+            type="range"
+            min="0"
+            max="10"
+            step="1"
+            value="7"
+            oninput="updateSliderBadge('updateConfidence', 'updateConfidenceBadge')"
+            class="w-full"
+          />
+          <div class="flex justify-between text-xs text-slate-500 mt-1">
+            <span>0</span>
+            <span>5</span>
+            <span>10</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 4: MY PROGRESS & REFLECTIONS                                  -->
+      <!-- ===================================================================== -->
+      <section id="section-reflections" data-stage="Progress & Reflections" class="stage-section hidden bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 print-card">
+        <div class="border-b border-stone-100 pb-4 mb-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 4</span>
+          <h2 class="text-xl font-bold text-[#1e3a5f] mt-0.5">MY PROGRESS &amp; REFLECTIONS</h2>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="reflectionsEasier" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Things that are starting to feel easier:
+            </label>
+            <textarea
+              id="reflectionsEasier"
+              rows="3"
+              placeholder="Describe movements, routines, or moments that feel easier..."
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="reflectionsSmallWins" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Small wins I have noticed in my day-to-day life:
+            </label>
+            <textarea
+              id="reflectionsSmallWins"
+              rows="3"
+              placeholder="Notice any small wins or everyday improvements..."
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="reflectionsChallenging" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Things I am still finding challenging:
+            </label>
+            <textarea
+              id="reflectionsChallenging"
+              rows="3"
+              placeholder="Share what still feels tricky or draining..."
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="reflectionsQuestions" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Questions or ideas I want to bring to my next coaching session:
+            </label>
+            <textarea
+              id="reflectionsQuestions"
+              rows="3"
+              placeholder="Jot down questions or ideas for your coach..."
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 5: MY COACHING JOURNAL                                        -->
+      <!-- ===================================================================== -->
+      <section id="section-journal" data-stage="Coaching Journal Entry" class="stage-section hidden bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 print-card">
+        <div class="border-b border-stone-100 pb-4 mb-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 5</span>
+          <h2 class="text-xl font-bold text-[#1e3a5f] mt-0.5">MY COACHING JOURNAL</h2>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="journalWhatHappened" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              What happened?
+            </label>
+            <textarea
+              id="journalWhatHappened"
+              rows="3"
+              placeholder="Describe the situation, session, or moment..."
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="journalWhatNoticed" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              What did I notice?
+            </label>
+            <textarea
+              id="journalWhatNoticed"
+              rows="3"
+              placeholder="What stood out in your body, energy, thoughts, or habits?"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="journalQuestionsCoach" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Questions for my coach:
+            </label>
+            <textarea
+              id="journalQuestionsCoach"
+              rows="3"
+              placeholder="What would you like to ask or explore together?"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="journalTryNext" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              What will I try next?
+            </label>
+            <textarea
+              id="journalTryNext"
+              rows="3"
+              placeholder="One practical step or experiment to try next..."
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION 6: KEEP BUILDING                                              -->
+      <!-- ===================================================================== -->
+      <section id="section-keep-building" data-stage="Keep Building (12-Week Review)" class="stage-section hidden bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 print-card">
+        <div class="border-b border-stone-100 pb-4 mb-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 6</span>
+          <h2 class="text-xl font-bold text-[#1e3a5f] mt-0.5">KEEP BUILDING</h2>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="keepBuildingCapacity" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              What I want to keep building - Capacity:
+            </label>
+            <textarea
+              id="keepBuildingCapacity"
+              rows="3"
+              placeholder="Which physical capacity habits or strengths do you want to keep building?"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="keepBuildingHealth" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              What I want to keep building - Health:
+            </label>
+            <textarea
+              id="keepBuildingHealth"
+              rows="3"
+              placeholder="Which health habits do you want to keep building?"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="keepBuildingWorthContinuing" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Why is it worth continuing?
+            </label>
+            <textarea
+              id="keepBuildingWorthContinuing"
+              rows="3"
+              placeholder="Remind yourself why staying steady matters..."
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="keepBuildingMakePossible" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              What would moving Back From The Edge make possible for me?
+            </label>
+            <textarea
+              id="keepBuildingMakePossible"
+              rows="3"
+              placeholder="What opens up in your life as you keep moving Back From The Edge?"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SAVE, EXPORT, OR SEND TO YOUR COACH                                   -->
+      <!-- ===================================================================== -->
+      <section class="no-print bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-[#1e3a5f]">Save, Export, or Send to Your Coach</h2>
+            <p class="text-sm text-slate-600 mt-0.5">
+              Keep a copy for yourself and/or send an update directly to your coach.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="footerSyncBtn"
+              type="button"
+              onclick="sendToCoach()"
+              class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 active:bg-teal-900 transition shadow-sm cursor-pointer"
+            >
+              Send to Coach
+            </button>
+            <button
+              type="button"
+              onclick="window.print()"
+              class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-white hover:bg-stone-100 border border-stone-300 transition cursor-pointer"
+            >
+              Print / Save PDF
+            </button>
+            <button
+              type="button"
+              onclick="downloadCSV()"
+              class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-white hover:bg-stone-100 border border-stone-300 transition cursor-pointer"
+            >
+              Download CSV
+            </button>
+            <button
+              type="button"
+              onclick="downloadJSONBackup()"
+              class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-white hover:bg-stone-100 border border-stone-300 transition cursor-pointer"
+            >
+              Download JSON Backup
+            </button>
+            <label class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-white hover:bg-stone-100 border border-stone-300 transition cursor-pointer">
+              <span>Load JSON Backup</span>
+              <input id="jsonRestoreInput" type="file" accept=".json,application/json" onchange="loadJSONBackup(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Collapsible Coach Sync Settings -->
+        <details class="mt-5 pt-4 border-t border-stone-100">
+          <summary class="text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer select-none py-1">
+            Coach Sync Settings
+          </summary>
+          <div class="mt-3 space-y-3 max-w-2xl">
+            <div>
+              <label for="webhookUrl" class="block text-xs font-medium text-slate-600 mb-1">
+                Google Apps Script Webhook URL
+              </label>
+              <input
+                id="webhookUrl"
+                type="url"
+                class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs text-slate-800 focus:bg-white focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              />
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="testWebhookConnection()"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold text-teal-900 bg-teal-50 hover:bg-teal-100 border border-teal-200 transition cursor-pointer"
+              >
+                Test Connection
+              </button>
+              <button
+                type="button"
+                onclick="resetWebhookUrl()"
+                class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 bg-white hover:bg-stone-100 border border-stone-300 transition cursor-pointer"
+              >
+                Restore Default URL
+              </button>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- SUMMARY VIEW TAB                                                      -->
+    <!-- ===================================================================== -->
+    <section id="summaryView" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-8 print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-stone-100">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#1e3a5f]">My Active for Life Plan &mdash; Summary</h2>
+            <p class="text-sm text-slate-600 mt-0.5">
+              Complete overview of your weekly progress reports, goals, Active For Life Index scores, habits, reflections, and journal.
+            </p>
+          </div>
+
+          <div class="no-print flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="switchView('workbook')"
+              class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 bg-white hover:bg-stone-100 border border-stone-300 transition cursor-pointer"
+            >
+              Back to Workbook
+            </button>
+            <button
+              type="button"
+              onclick="sendToCoach()"
+              class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 transition cursor-pointer"
+            >
+              Send to Coach
+            </button>
+            <button
+              type="button"
+              onclick="window.print()"
+              class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 bg-white hover:bg-stone-100 border border-stone-300 transition cursor-pointer"
+            >
+              Print / Save PDF
+            </button>
+          </div>
+        </div>
+
+        <div id="summaryContent" class="mt-6 space-y-6">
+          <!-- Populated dynamically by renderSummaryView() -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- STICKY MOBILE BOTTOM ACTION BAR -->
+  <div class="no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-stone-200 shadow-lg px-3.5 pt-2.5 mobile-sticky-bar">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="mobileStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+        <span id="mobileStatusText" class="text-xs font-medium text-slate-700 truncate">Saved on device</span>
+      </div>
+      <button
+        id="mobileSyncBtn"
+        type="button"
+        onclick="sendToCoach()"
+        class="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 active:bg-teal-900 shadow-sm cursor-pointer"
+      >
+        Send to Coach
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyE5ct_-uLhcT1yL3qcfzSVqxTjsbUAhNQmdsmkUlUGgYNJLdUbA9uyJMIl2pQZzFI/exec";
+    const STORAGE_DRAFT_KEY = "bfte_plan_workbook_v2_draft";
+    const STORAGE_HISTORY_KEY = "bfte_plan_workbook_v2_history";
+    const STORAGE_SCORE_HISTORY_KEY = "bfte_plan_score_history_v1";
+
+    const CAPACITY_DOMAINS = [
+      { key: "balance", label: "Balance" },
+      { key: "movement", label: "Movement" },
+      { key: "legStrength", label: "Leg Strength" },
+      { key: "gripStrength", label: "Grip" },
+      { key: "stamina", label: "Stamina" }
+    ];
+
+    const STAGES = [
+      "Onboarding & Baseline Plan",
+      "Weekly Progress Report",
+      "Active For Life Index Check-In",
+      "Habit Update / New Habit",
+      "Progress & Reflections",
+      "Coaching Journal Entry",
+      "Keep Building (12-Week Review)"
+    ];
+
+    const COMMITMENT_PRINCIPLES = [
+      "Start Low and Build Slow.",
+      "Aim for consistency, not perfection.",
+      "If I miss two days, reset before two becomes three.",
+      "Check-in daily on the WhatsApp group."
+    ];
+
+    const HABIT_ANCHORS = [
+      "MORNING - After: I get out of bed",
+      "MORNING - After: I open the curtains",
+      "MORNING - After: I make the bed",
+      "MORNING - After: I brush my teeth",
+      "MORNING - After: I get dressed",
+      "MORNING - After: I take my morning medication",
+      "MORNING - After: I feed the dog or cat",
+      "MORNING - After: I make my first tea or coffee",
+      "MORNING - After: I finish breakfast",
+      "MORNING - While: The kettle boils",
+      "MORNING - While: My coffee brews",
+      "MORNING - While: Breakfast is cooking",
+      "MORNING - While: I listen to the morning news",
+      "DAYTIME - After: I finish lunch",
+      "DAYTIME - After: I return from my daily walk",
+      "DAYTIME - After: I get home from work",
+      "DAYTIME - After: I collect the post",
+      "DAYTIME - After: I feed the dog or cat",
+      "DAYTIME - After: I finish a regular daytime activity",
+      "DAYTIME - While: Lunch is cooking",
+      "DAYTIME - While: I watch a regular TV programme",
+      "DAYTIME - While: I wait for something I do every day",
+      "EVENING - After: I finish dinner",
+      "EVENING - After: I wash the dishes",
+      "EVENING - After: I finish my evening dog walk",
+      "EVENING - After: I take my evening medication",
+      "EVENING - After: I lock the doors",
+      "EVENING - After: I brush my teeth",
+      "EVENING - While: Dinner is cooking",
+      "EVENING - While: The kettle boils for my evening drink",
+      "EVENING - While: I watch the evening news",
+      "EVENING - While: I watch a regular evening TV programme",
+      "MULTIPLE TIMES/DAY - After: I flush the toilet",
+      "MULTIPLE TIMES/DAY - After: I wash my hands",
+      "MULTIPLE TIMES/DAY - After: I walk into the sitting room / study / bedroom",
+      "MULTIPLE TIMES/DAY - After: I make a cup of tea or coffee",
+      "MULTIPLE TIMES/DAY - After: I finish a meal",
+      "MULTIPLE TIMES/DAY - After: I stand up from my chair",
+      "MULTIPLE TIMES/DAY - After: I finish a phone call",
+      "MULTIPLE TIMES/DAY - After: I finish a meeting",
+      "MULTIPLE TIMES/DAY - After: I come back into the house",
+      "MULTIPLE TIMES/DAY - After: I let the dog outside",
+      "MULTIPLE TIMES/DAY - While: The kettle boils",
+      "MULTIPLE TIMES/DAY - While: I wait for the microwave",
+      "MULTIPLE TIMES/DAY - While: I wait for food to cook",
+      "MULTIPLE TIMES/DAY - While: I wait for something to download or load",
+      "MULTIPLE TIMES/DAY - While: I watch television adverts",
+      "Other"
+    ];
+
+    let currentSessionMode = "Coachee Typing";
+    let currentVideoCallRequest = "";
+    let manualWeekOverride = false;
+
+    /**
+     * Build dynamic stage pills, week selector options, 3 Future Goals, Active For Life Index inputs, checkboxes, and 48 anchors.
+     */
+    function buildDynamicSections() {
+      // 0. Program Week options (Week 1 to Week 24)
+      const weekSelect = document.getElementById("programWeekSelect");
+      if (weekSelect) {
+        const weekOptions = [];
+        for (let w = 1; w <= 24; w++) {
+          weekOptions.push(`<option value="Week ${w}">Week ${w}</option>`);
+        }
+        weekSelect.innerHTML = weekOptions.join("");
+      }
+
+      // 1. Stage Quick Pills
+      const stagePills = document.getElementById("stagePills");
+      if (stagePills) {
+        stagePills.innerHTML = STAGES.map((stage) => `
+          <button
+            type="button"
+            data-stage-pill="${escapeHtml(stage)}"
+            onclick="handleStageChange('${escapeHtml(stage)}')"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-stone-200 bg-stone-50 text-slate-700 hover:bg-stone-100 transition cursor-pointer"
+          >
+            ${escapeHtml(stage)}
+          </button>
+        `).join("");
+      }
+
+      // 2. Future Goals 1, 2, and 3
+      const goalsContainer = document.getElementById("futureGoalsContainer");
+      if (goalsContainer) {
+        goalsContainer.innerHTML = [1, 2, 3].map((g) => `
+          <section class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5 sm:p-7 print-card">
+            <div class="border-b border-stone-100 pb-3.5 mb-4">
+              <h3 class="text-lg font-bold text-[#1e3a5f]">MY FUTURE GOALS - GOAL ${g}</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label for="goal${g}_what" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Goal ${g}: What I want to be able to do
+                </label>
+                <textarea
+                  id="goal${g}_what"
+                  rows="3"
+                  placeholder="Describe what you want to be able to do..."
+                  class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+                ></textarea>
+              </div>
+
+              <div>
+                <label for="goal${g}_why" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Goal ${g}: Why this matters to me
+                </label>
+                <textarea
+                  id="goal${g}_why"
+                  rows="3"
+                  placeholder="Why does this matter to me in my day-to-day life?"
+                  class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label for="goal${g}_trust" class="text-sm font-semibold text-slate-800">
+                  Goal ${g}: Trust in my body right now (0-10)
+                </label>
+                <span id="goal${g}_trustBadge" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-900">
+                  5 / 10
+                </span>
+              </div>
+              <input
+                id="goal${g}_trust"
+                type="range"
+                min="0"
+                max="10"
+                step="1"
+                value="5"
+                oninput="updateSliderBadge('goal${g}_trust', 'goal${g}_trustBadge')"
+                class="w-full"
+              />
+              <div class="flex justify-between text-xs text-slate-500 mt-1">
+                <span>0</span>
+                <span>5</span>
+                <span>10</span>
+              </div>
+            </div>
+          </section>
+        `).join("");
+      }
+
+      // 3. Active For Life Index (5 domains, 0-100 individual scores) - Onboarding & Check-In synced views
+      const renderDomainScoreRows = (prefix) => CAPACITY_DOMAINS.map((d) => `
+        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <label for="${prefix}scoreNum_${d.key}" class="text-sm font-semibold text-slate-900">
+              Score (0-100): ${escapeHtml(d.label)}
+            </label>
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <input
+                id="${prefix}scoreRange_${d.key}"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="50"
+                oninput="syncDomainScore('${d.key}', 'range', '${prefix}')"
+                class="flex-1 sm:w-44"
+              />
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input
+                  id="${prefix}scoreNum_${d.key}"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="0-100"
+                  oninput="syncDomainScore('${d.key}', 'number', '${prefix}')"
+                  class="w-20 rounded-xl border border-stone-300 bg-white px-2.5 py-2 text-center font-semibold text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+                />
+                <span class="text-xs font-medium text-slate-500">/ 100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      const scoresContainer = document.getElementById("activeForLifeScoresContainer");
+      if (scoresContainer) scoresContainer.innerHTML = renderDomainScoreRows("");
+
+      const checkinScoresContainer = document.getElementById("checkinActiveForLifeScoresContainer");
+      if (checkinScoresContainer) checkinScoresContainer.innerHTML = renderDomainScoreRows("checkin_");
+
+      // 4. Priority Domain(s) checkboxes (synced across Onboarding & Check-In)
+      const renderPriorityCheckboxes = (groupAttr) => CAPACITY_DOMAINS.map((d) => `
+        <label class="touch-target flex items-center gap-3 rounded-xl border border-stone-200 bg-stone-50/60 hover:bg-stone-100/70 px-3.5 py-2.5 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            name="${groupAttr}"
+            value="${escapeHtml(d.label)}"
+            onchange="syncPriorityDomains('${escapeHtml(d.label)}', this.checked)"
+          />
+          <span class="text-sm font-medium text-slate-800">${escapeHtml(d.label)}</span>
+        </label>
+      `).join("");
+
+      const priorityContainer = document.getElementById("priorityDomainsContainer");
+      if (priorityContainer) priorityContainer.innerHTML = renderPriorityCheckboxes("priorityDomains");
+
+      const checkinPriorityContainer = document.getElementById("checkinPriorityDomainsContainer");
+      if (checkinPriorityContainer) checkinPriorityContainer.innerHTML = renderPriorityCheckboxes("checkinPriorityDomains");
+
+      // 5. Commitment Principles checkboxes
+      const commitmentContainer = document.getElementById("commitmentPrinciplesContainer");
+      if (commitmentContainer) {
+        commitmentContainer.innerHTML = COMMITMENT_PRINCIPLES.map((principle) => `
+          <label class="touch-target flex items-center gap-3 rounded-xl border border-stone-200 bg-stone-50/60 hover:bg-stone-100/70 px-3.5 py-2.5 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              name="commitmentPrinciples"
+              value="${escapeHtml(principle)}"
+            />
+            <span class="text-sm font-medium text-slate-800">${escapeHtml(principle)}</span>
+          </label>
+        `).join("");
+      }
+
+      // 6. Populate all anchor select dropdowns
+      const anchorOptionsHtml = HABIT_ANCHORS.map((anchor) =>
+        `<option value="${escapeHtml(anchor)}">${escapeHtml(anchor)}</option>`
+      ).join("");
+      document.querySelectorAll('select[data-anchor-select="true"]').forEach((sel) => {
+        sel.innerHTML = anchorOptionsHtml;
+      });
+    }
+
+    /**
+     * Parse YYYY-MM-DD safely in local time and compute program week number (Day 1 = Week 1).
+     */
+    function parseLocalDate(dateStr) {
+      if (!dateStr || typeof dateStr !== "string") return null;
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return null;
+      const year = Number(parts[0]);
+      const month = Number(parts[1]);
+      const day = Number(parts[2]);
+      if (!year || !month || !day) return null;
+      return new Date(year, month - 1, day, 12, 0, 0);
+    }
+
+    function computeWeekNumber(cohortStartStr, entryDateStr) {
+      const startDate = parseLocalDate(cohortStartStr);
+      const entryDate = parseLocalDate(entryDateStr || getTodayDateString());
+      if (!startDate || !entryDate) return 1;
+      const msPerDay = 1000 * 60 * 60 * 24;
+      const diffDays = Math.floor((entryDate.getTime() - startDate.getTime()) / msPerDay);
+      if (diffDays <= 0) return 1;
+      return Math.floor(diffDays / 7) + 1;
+    }
+
+    function handleCohortStartDateChange() {
+      const inputEl = document.getElementById("cohortStartDate");
+      if (inputEl && inputEl.value) {
+        setCohortStartDateLocked(true);
+      }
+      recalculateProgramWeek(true);
+    }
+
+    function setCohortStartDateLocked(locked) {
+      const inputEl = document.getElementById("cohortStartDate");
+      const btnEl = document.getElementById("toggleCohortDateLockBtn");
+      const hintEl = document.getElementById("cohortStartDateLockHint");
+      if (!inputEl) return;
+
+      const hasValue = Boolean(inputEl.value);
+      const isLocked = Boolean(locked && hasValue);
+      inputEl.disabled = isLocked;
+
+      if (btnEl) {
+        btnEl.classList.toggle("hidden", !hasValue);
+        btnEl.textContent = isLocked ? "Change" : "Lock";
+      }
+      if (hintEl) {
+        hintEl.textContent = isLocked
+          ? "Locked once set so Day 1 stays consistent. Click 'Change' if your admin needs to adjust it."
+          : "Day 1 of your cohort is Week 1 (Days 1–7 = Week 1, Days 8–14 = Week 2, etc.).";
+      }
+    }
+
+    function toggleCohortStartDateLock() {
+      const inputEl = document.getElementById("cohortStartDate");
+      if (!inputEl || !inputEl.value) return;
+      setCohortStartDateLocked(!inputEl.disabled);
+      saveDraftToStorage();
+    }
+
+    function recalculateProgramWeek(forceAutoSync) {
+      if (forceAutoSync) {
+        manualWeekOverride = false;
+      }
+
+      const cohortStart = document.getElementById("cohortStartDate")?.value || "";
+      const entryDate = document.getElementById("sessionDate")?.value || getTodayDateString();
+      const weekSelect = document.getElementById("programWeekSelect");
+      const calcBadge = document.getElementById("calculatedWeekBadge");
+      const autoBtn = document.getElementById("autoSyncWeekBtn");
+      const nudgeEl = document.getElementById("weeklyNudgeMessage");
+
+      const calcWeekNum = computeWeekNumber(cohortStart, entryDate);
+      const calcWeekLabel = `Week ${calcWeekNum}`;
+
+      if (calcBadge) {
+        calcBadge.textContent = cohortStart
+          ? `Calculated from Day 1 (${cohortStart}): ${calcWeekLabel}`
+          : `Default: ${calcWeekLabel} (set Cohort Day 1 to auto-calculate)`;
+      }
+
+      if (!manualWeekOverride && weekSelect) {
+        const optionExists = Array.from(weekSelect.options).some((opt) => opt.value === calcWeekLabel);
+        if (!optionExists) {
+          const opt = document.createElement("option");
+          opt.value = calcWeekLabel;
+          opt.textContent = calcWeekLabel;
+          weekSelect.appendChild(opt);
+        }
+        weekSelect.value = calcWeekLabel;
+      }
+
+      const activeWeekLabel = weekSelect ? weekSelect.value : calcWeekLabel;
+      const isOverridden = Boolean(cohortStart && activeWeekLabel !== calcWeekLabel);
+      if (autoBtn) {
+        autoBtn.classList.toggle("hidden", !isOverridden);
+      }
+
+      if (nudgeEl) {
+        if (!cohortStart) {
+          nudgeEl.innerHTML = `Set your <strong>Cohort Start Date (Day 1)</strong> to automatically calculate <strong>Week 1, Week 2, Week 3...</strong> for your reminders.`;
+        } else if (isOverridden) {
+          nudgeEl.innerHTML = `Cohort started <strong>${escapeHtml(cohortStart)}</strong> (calculated: <strong>${escapeHtml(calcWeekLabel)}</strong>). Logging manually as <strong>${escapeHtml(activeWeekLabel)}</strong>.`;
+        } else {
+          nudgeEl.innerHTML = `Cohort started <strong>${escapeHtml(cohortStart)}</strong>. Based on <strong>${escapeHtml(entryDate)}</strong>, you are on <strong>${escapeHtml(calcWeekLabel)}</strong>.`;
+        }
+      }
+
+      saveDraftToStorage();
+    }
+
+    function handleProgramWeekOverride() {
+      const cohortStart = document.getElementById("cohortStartDate")?.value || "";
+      const entryDate = document.getElementById("sessionDate")?.value || getTodayDateString();
+      const calcWeekLabel = `Week ${computeWeekNumber(cohortStart, entryDate)}`;
+      const chosen = document.getElementById("programWeekSelect")?.value || "Week 1";
+      manualWeekOverride = Boolean(cohortStart && chosen !== calcWeekLabel);
+      recalculateProgramWeek(false);
+    }
+
+    function updateDaysBadge(selectId, badgeId) {
+      const sel = document.getElementById(selectId);
+      const badge = document.getElementById(badgeId);
+      if (!sel || !badge) return;
+      const val = sel.value;
+      if (val === "") {
+        badge.textContent = "0 / 7 days";
+      } else {
+        badge.textContent = `${val} / 7 ${Number(val) === 1 ? "day" : "days"}`;
+      }
+    }
+
+    function setVideoCallRequest(choice) {
+      currentVideoCallRequest = choice === "Yes" || choice === "No" ? choice : "";
+      const yesBtn = document.getElementById("callRequestYesBtn");
+      const noBtn = document.getElementById("callRequestNoBtn");
+      const topicWrap = document.getElementById("videoCallTopicWrap");
+
+      const activeClasses = "touch-target px-4 py-2.5 rounded-xl text-sm font-bold border border-teal-700 bg-teal-700 text-white shadow-sm transition cursor-pointer";
+      const inactiveClasses = "touch-target px-4 py-2.5 rounded-xl text-sm font-semibold border border-stone-300 bg-white text-slate-800 hover:bg-stone-100 transition cursor-pointer";
+
+      if (yesBtn) {
+        const isYes = currentVideoCallRequest === "Yes";
+        yesBtn.setAttribute("aria-checked", isYes ? "true" : "false");
+        yesBtn.className = isYes ? activeClasses : inactiveClasses;
+      }
+
+      if (noBtn) {
+        const isNo = currentVideoCallRequest === "No";
+        noBtn.setAttribute("aria-checked", isNo ? "true" : "false");
+        noBtn.className = isNo ? activeClasses : inactiveClasses;
+      }
+
+      if (topicWrap) {
+        topicWrap.classList.toggle("hidden", currentVideoCallRequest !== "Yes");
+      }
+
+      saveDraftToStorage();
+    }
+
+    /**
+     * Stage navigation, Show All Sections toggle, Workbook/Summary switch, and Session Mode.
+     */
+    function handleStageChange(stageName) {
+      const selectEl = document.getElementById("stageSelect");
+      if (selectEl && stageName) {
+        selectEl.value = stageName;
+      }
+      const activeStage = selectEl ? selectEl.value : STAGES[0];
+      const showAll = Boolean(document.getElementById("showAllSectionsToggle")?.checked);
+
+      document.querySelectorAll(".stage-section").forEach((sec) => {
+        if (showAll || sec.dataset.stage === activeStage) {
+          sec.classList.remove("hidden");
+        } else {
+          sec.classList.add("hidden");
+        }
+      });
+
+      document.querySelectorAll("[data-stage-pill]").forEach((btn) => {
+        const isSelected = btn.dataset.stagePill === activeStage;
+        if (isSelected) {
+          btn.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-teal-700 bg-teal-700 text-white shadow-sm transition cursor-pointer";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-stone-200 bg-stone-50 text-slate-700 hover:bg-stone-100 transition cursor-pointer";
+        }
+      });
+
+      saveDraftToStorage();
+    }
+
+    function toggleShowAllSections() {
+      const currentStage = document.getElementById("stageSelect")?.value || STAGES[0];
+      handleStageChange(currentStage);
+    }
+
+    function switchView(viewName) {
+      const workbookView = document.getElementById("workbookView");
+      const summaryView = document.getElementById("summaryView");
+      const tabWorkbookBtn = document.getElementById("tabWorkbookBtn");
+      const tabSummaryBtn = document.getElementById("tabSummaryBtn");
+
+      if (viewName === "summary") {
+        renderSummaryView();
+        workbookView.classList.add("hidden");
+        summaryView.classList.remove("hidden");
+        tabSummaryBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition bg-white text-teal-900 shadow-sm cursor-pointer";
+        tabWorkbookBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer";
+      } else {
+        summaryView.classList.add("hidden");
+        workbookView.classList.remove("hidden");
+        tabWorkbookBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition bg-white text-teal-900 shadow-sm cursor-pointer";
+        tabSummaryBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer";
+      }
+    }
+
+    function setSessionMode(mode) {
+      currentSessionMode = mode;
+      const hintEl = document.getElementById("sessionModeHint");
+      const livePanel = document.getElementById("coachLivePanel");
+      const activeModeBadge = document.getElementById("activeModeBadge");
+      const btnMap = {
+        "Coachee Typing": document.getElementById("modeCoacheeBtn"),
+        "Coach Typing (Live with Coachee)": document.getElementById("modeCoachLiveBtn"),
+        "Shared / Co-Editing": document.getElementById("modeSharedBtn")
+      };
+
+      Object.entries(btnMap).forEach(([label, btn]) => {
+        if (!btn) return;
+        const active = label === mode;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.className = active
+          ? "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-teal-900 shadow-sm cursor-pointer text-center"
+          : "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer text-center";
+      });
+
+      if (mode === "Coach Typing (Live with Coachee)") {
+        document.body.classList.add("mode-coach-live");
+        if (hintEl) hintEl.textContent = "Coach is typing live with the coachee during a session.";
+        if (livePanel) livePanel.classList.remove("hidden");
+        if (activeModeBadge) activeModeBadge.textContent = mode;
+      } else if (mode === "Shared / Co-Editing") {
+        document.body.classList.add("mode-coach-live");
+        if (hintEl) hintEl.textContent = "Coach and coachee are reviewing and updating the plan together.";
+        if (livePanel) livePanel.classList.remove("hidden");
+        if (activeModeBadge) activeModeBadge.textContent = mode;
+      } else {
+        document.body.classList.remove("mode-coach-live");
+        if (hintEl) hintEl.textContent = "Coachee is filling in their own plan directly.";
+        if (livePanel) livePanel.classList.add("hidden");
+      }
+
+      saveDraftToStorage();
+    }
+
+    function updateSliderBadge(sliderId, badgeId) {
+      const slider = document.getElementById(sliderId);
+      const badge = document.getElementById(badgeId);
+      if (slider && badge) {
+        badge.textContent = `${slider.value} / 10`;
+      }
+    }
+
+    function toggleOtherAnchorInput(selectId, wrapId) {
+      const selectEl = document.getElementById(selectId);
+      const wrapEl = document.getElementById(wrapId);
+      if (!selectEl || !wrapEl) return;
+      if (selectEl.value === "Other") {
+        wrapEl.classList.remove("hidden");
+      } else {
+        wrapEl.classList.add("hidden");
+      }
+    }
+
+    function getResolvedAnchor(selectId, otherInputId) {
+      const selectEl = document.getElementById(selectId);
+      const otherEl = document.getElementById(otherInputId);
+      if (!selectEl) return "";
+      if (selectEl.value === "Other" && otherEl && otherEl.value.trim()) {
+        return `Other: ${otherEl.value.trim()}`;
+      }
+      return selectEl.value;
+    }
+
+    /**
+     * Clamp an optional 0-100 domain score cleanly.
+     */
+    function normalizeScore(rawVal) {
+      const trimmed = String(rawVal ?? "").trim();
+      if (trimmed === "") return "";
+      const num = Number(trimmed);
+      if (isNaN(num)) return "";
+      return Math.max(0, Math.min(100, Math.round(num)));
+    }
+
+    /**
+     * Keep Onboarding & Check-In 0-100 domain sliders and numeric boxes in sync.
+     */
+    function syncDomainScore(domainKey, sourceType, sourcePrefix) {
+      const numEl = document.getElementById(`${sourcePrefix}scoreNum_${domainKey}`);
+      const rangeEl = document.getElementById(`${sourcePrefix}scoreRange_${domainKey}`);
+      if (!numEl || !rangeEl) return;
+
+      let resolvedStr = "";
+      let sliderVal = 50;
+
+      if (sourceType === "range") {
+        const clamped = normalizeScore(rangeEl.value);
+        resolvedStr = clamped === "" ? "" : String(clamped);
+        sliderVal = clamped === "" ? 50 : clamped;
+      } else {
+        const raw = numEl.value.trim();
+        if (raw === "") {
+          resolvedStr = "";
+          sliderVal = 50;
+        } else {
+          const clamped = normalizeScore(raw);
+          resolvedStr = clamped === "" ? "" : String(clamped);
+          sliderVal = clamped === "" ? 50 : clamped;
+        }
+      }
+
+      ["", "checkin_"].forEach((pfx) => {
+        const n = document.getElementById(`${pfx}scoreNum_${domainKey}`);
+        const r = document.getElementById(`${pfx}scoreRange_${domainKey}`);
+        if (n) n.value = resolvedStr;
+        if (r) r.value = sliderVal;
+      });
+
+      saveDraftToStorage();
+    }
+
+    /**
+     * Keep Priority Domain checkboxes synchronized between Onboarding and Check-In.
+     */
+    function syncPriorityDomains(domainLabel, isChecked) {
+      document.querySelectorAll('input[name="priorityDomains"], input[name="checkinPriorityDomains"]').forEach((cb) => {
+        if (cb.value === domainLabel) {
+          cb.checked = Boolean(isChecked);
+        }
+      });
+      saveDraftToStorage();
+    }
+
+    function toggleCheckinMilestoneOther() {
+      const sel = document.getElementById("checkinMilestone");
+      const wrap = document.getElementById("checkinMilestoneOtherWrap");
+      if (!sel || !wrap) return;
+      wrap.classList.toggle("hidden", sel.value !== "Other");
+    }
+
+    function getResolvedCheckinMilestone() {
+      const sel = document.getElementById("checkinMilestone");
+      const other = document.getElementById("checkinMilestoneOther");
+      if (!sel) return "";
+      if (sel.value === "Other" && other && other.value.trim()) {
+        return `Other: ${other.value.trim()}`;
+      }
+      return sel.value;
+    }
+
+    /**
+     * Local longitudinal score history storage & rendering on this device.
+     */
+    function getLocalScoreHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SCORE_HISTORY_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function appendScoreSnapshot(data, sourceLabel) {
+      const idx = data.activeForLifeIndex || {};
+      const hasAnyScore = CAPACITY_DOMAINS.some((d) => idx[d.key] !== "" && idx[d.key] !== undefined);
+      if (!hasAnyScore) return false;
+
+      const entry = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        date: data.sessionDate || getTodayDateString(),
+        coacheeName: data.coacheeName || "",
+        coacheeEmail: data.coacheeEmail || "",
+        milestone: idx.checkinMilestone || data.selectedStage || "Check-In",
+        balance: idx.balance,
+        movement: idx.movement,
+        legStrength: idx.legStrength,
+        gripStrength: idx.gripStrength,
+        stamina: idx.stamina,
+        notes: idx.checkinNotes || idx.noticeMost || "",
+        source: sourceLabel || "Saved"
+      };
+
+      const history = getLocalScoreHistory();
+      history.push(entry);
+      try {
+        localStorage.setItem(STORAGE_SCORE_HISTORY_KEY, JSON.stringify(history));
+      } catch (e) {
+        // Ignore storage quota issues
+      }
+      renderScoreHistoryTables();
+      return true;
+    }
+
+    function logLocalScoreSnapshot() {
+      const data = collectFormData();
+      const added = appendScoreSnapshot(data, "Local Snapshot");
+      if (!added) {
+        setStatus("Enter at least one 0–100 domain score before logging a snapshot.", "warn");
+        return;
+      }
+      renderSummaryView();
+      setStatus("Logged Active For Life Index snapshot on this device.", "success");
+    }
+
+    function deleteScoreSnapshot(entryId) {
+      const filtered = getLocalScoreHistory().filter((item) => item.id !== entryId);
+      try {
+        localStorage.setItem(STORAGE_SCORE_HISTORY_KEY, JSON.stringify(filtered));
+      } catch (e) {
+        // Ignore storage errors
+      }
+      renderScoreHistoryTables();
+      renderSummaryView();
+      setStatus("Removed score snapshot from this device.", "info");
+    }
+
+    function buildScoreHistoryTableHtml(entries) {
+      if (!entries || entries.length === 0) {
+        return `<p class="text-sm text-slate-500">No Active For Life Index snapshots logged on this device yet.</p>`;
+      }
+
+      const formatCell = (val) => (val !== "" && val !== undefined && val !== null ? escapeHtml(String(val)) : "—");
+
+      return `
+        <table class="min-w-full text-left text-xs sm:text-sm border border-stone-200 rounded-xl overflow-hidden">
+          <thead class="bg-stone-100 text-slate-700 font-semibold">
+            <tr>
+              <th class="px-3 py-2.5">Date</th>
+              <th class="px-3 py-2.5">Milestone</th>
+              <th class="px-3 py-2.5 text-center">Balance</th>
+              <th class="px-3 py-2.5 text-center">Movement</th>
+              <th class="px-3 py-2.5 text-center">Leg Strength</th>
+              <th class="px-3 py-2.5 text-center">Grip</th>
+              <th class="px-3 py-2.5 text-center">Stamina</th>
+              <th class="px-3 py-2.5">Notes</th>
+              <th class="no-print px-2 py-2.5 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-100 bg-white">
+            ${entries.map((row) => `
+              <tr>
+                <td class="px-3 py-2 whitespace-nowrap font-medium text-slate-900">${escapeHtml(row.date || "—")}</td>
+                <td class="px-3 py-2 text-slate-700">${escapeHtml(row.milestone || "—")}</td>
+                <td class="px-3 py-2 text-center font-semibold text-[#1e3a5f]">${formatCell(row.balance)}</td>
+                <td class="px-3 py-2 text-center font-semibold text-[#1e3a5f]">${formatCell(row.movement)}</td>
+                <td class="px-3 py-2 text-center font-semibold text-[#1e3a5f]">${formatCell(row.legStrength)}</td>
+                <td class="px-3 py-2 text-center font-semibold text-[#1e3a5f]">${formatCell(row.gripStrength)}</td>
+                <td class="px-3 py-2 text-center font-semibold text-[#1e3a5f]">${formatCell(row.stamina)}</td>
+                <td class="px-3 py-2 text-slate-600 max-w-xs">${escapeHtml(row.notes || "—")}</td>
+                <td class="no-print px-2 py-2 text-right">
+                  <button
+                    type="button"
+                    onclick="deleteScoreSnapshot('${escapeHtml(row.id)}')"
+                    class="px-2 py-1 rounded-lg text-xs text-rose-700 hover:bg-rose-50 cursor-pointer"
+                  >
+                    Remove
+                  </button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderScoreHistoryTables() {
+      const wrap = document.getElementById("checkinScoreHistoryTableWrap");
+      if (wrap) {
+        wrap.innerHTML = buildScoreHistoryTableHtml(getLocalScoreHistory());
+      }
+    }
+
+    /**
+     * Send current form entry to Google Apps Script webhook & record local history.
+     */
+    async function sendToCoach() {
+      const data = collectFormData();
+      if (!data.coacheeName) {
+        setStatus("Please enter the Coachee Name in Section 1 before sending.", "warn");
+        document.getElementById("coacheeName")?.focus();
+        return;
+      }
+
+      saveDraftToStorage();
+      appendScoreSnapshot(data, "Sent to Coach");
+
+      const payload = buildWebhookPayload(data);
+      const url = (data.webhookUrl || DEFAULT_WEBHOOK_URL).trim();
+
+      setSyncButtonsDisabled(true);
+      setStatus("Sending update to your coach's Google Sheet...", "sending");
+
+      let statusLabel = "Sent to Coach";
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        setStatus("Sent to Coach! Your update has been logged.", "success");
+      } catch (err) {
+        statusLabel = "Saved Locally (Offline)";
+        setStatus("Saved on this device, but could not reach the coach sheet right now.", "warn");
+      } finally {
+        try {
+          const rawHist = localStorage.getItem(STORAGE_HISTORY_KEY);
+          const hist = rawHist ? JSON.parse(rawHist) : [];
+          const stageDetail = data.selectedStage === "Weekly Progress Report" && data.weeklyProgress.programWeek
+            ? `${data.selectedStage} (${data.weeklyProgress.programWeek})`
+            : data.selectedStage;
+          hist.unshift({
+            coacheeName: data.coacheeName,
+            selectedStage: stageDetail,
+            sessionDate: data.sessionDate,
+            statusLabel
+          });
+          localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(hist.slice(0, 25)));
+        } catch (e) {
+          // Ignore storage errors
+        }
+        renderSummaryView();
+        setSyncButtonsDisabled(false);
+      }
+    }
+
+    function setSyncButtonsDisabled(disabled) {
+      ["headerSyncBtn", "footerSyncBtn", "mobileSyncBtn"].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.disabled = disabled;
+          btn.classList.toggle("opacity-60", disabled);
+          btn.classList.toggle("cursor-not-allowed", disabled);
+        }
+      });
+    }
+
+    /**
+     * Gather all form fields into a structured state object.
+     */
+    function collectFormData() {
+      const priorityDomains = Array.from(document.querySelectorAll('input[name="priorityDomains"]:checked'))
+        .map((cb) => cb.value);
+
+      const commitmentPrinciples = Array.from(document.querySelectorAll('input[name="commitmentPrinciples"]:checked'))
+        .map((cb) => cb.value);
+
+      const cohortStartDate = document.getElementById("cohortStartDate")?.value || "";
+      const sessionDate = document.getElementById("sessionDate").value;
+      const programWeek = document.getElementById("programWeekSelect")?.value || "Week 1";
+      const weekMatch = programWeek.match(/(\d+)/);
+      const programWeekNum = weekMatch ? Number(weekMatch[1]) : computeWeekNumber(cohortStartDate, sessionDate);
+
+      return {
+        submittedAt: new Date().toISOString(),
+        sessionMode: currentSessionMode,
+        coacheeName: document.getElementById("coacheeName").value.trim(),
+        coacheeEmail: document.getElementById("coacheeEmail").value.trim().toLowerCase(),
+        coachName: document.getElementById("coachName").value.trim(),
+        sessionDate: sessionDate,
+        selectedStage: document.getElementById("stageSelect").value,
+        showAllSections: Boolean(document.getElementById("showAllSectionsToggle")?.checked),
+        webhookUrl: document.getElementById("webhookUrl").value.trim() || DEFAULT_WEBHOOK_URL,
+        manualWeekOverride: manualWeekOverride,
+
+        coachLiveNotes: document.getElementById("coachLiveNotes").value.trim(),
+        coachPrompts: document.getElementById("coachPrompts").value.trim(),
+
+        weeklyProgress: {
+          cohortStartDate: cohortStartDate,
+          programWeek: programWeek,
+          programWeekNum: programWeekNum,
+          capacityHabitDays: document.getElementById("weeklyCapacityDays")?.value ?? "",
+          healthHabitDays: document.getElementById("weeklyHealthDays")?.value ?? "",
+          bodyTrust: Number(document.getElementById("weeklyBodyTrust")?.value ?? 5),
+          wentWell: document.getElementById("weeklyWentWell")?.value.trim() || "",
+          gotInWay: document.getElementById("weeklyGotInWay")?.value.trim() || "",
+          mostProudOf: document.getElementById("weeklyMostProudOf")?.value.trim() || "",
+          helpNeeded: document.getElementById("weeklyHelpNeeded")?.value.trim() || "",
+          requestVideoCall: currentVideoCallRequest,
+          videoCallTopics: currentVideoCallRequest === "Yes"
+            ? (document.getElementById("videoCallTopics")?.value.trim() || "")
+            : ""
+        },
+
+        goals: [1, 2, 3].map((g) => ({
+          whatToDo: document.getElementById(`goal${g}_what`).value.trim(),
+          whyMatters: document.getElementById(`goal${g}_why`).value.trim(),
+          bodyTrust: Number(document.getElementById(`goal${g}_trust`).value)
+        })),
+
+        activeForLifeIndex: {
+          balance: normalizeScore(document.getElementById("scoreNum_balance").value),
+          movement: normalizeScore(document.getElementById("scoreNum_movement").value),
+          legStrength: normalizeScore(document.getElementById("scoreNum_legStrength").value),
+          gripStrength: normalizeScore(document.getElementById("scoreNum_gripStrength").value),
+          stamina: normalizeScore(document.getElementById("scoreNum_stamina").value),
+          priorityDomains: priorityDomains,
+          noticeMost: document.getElementById("capacityNoticeMost").value.trim(),
+          improveFirst: document.getElementById("capacityImproveFirst").value.trim(),
+          checkinMilestone: getResolvedCheckinMilestone(),
+          checkinMilestoneRaw: document.getElementById("checkinMilestone").value,
+          checkinMilestoneOther: document.getElementById("checkinMilestoneOther").value.trim(),
+          checkinNotes: document.getElementById("checkinNotes").value.trim()
+        },
+
+        firstCapacityHabit: {
+          domain: document.getElementById("firstCapDomain").value,
+          anchor: getResolvedAnchor("firstCapAnchor", "firstCapAnchorOther"),
+          anchorRaw: document.getElementById("firstCapAnchor").value,
+          anchorOther: document.getElementById("firstCapAnchorOther").value.trim(),
+          habit: document.getElementById("firstCapHabit").value.trim(),
+          gotIt: document.getElementById("firstCapGotIt").value.trim(),
+          nailedIt: document.getElementById("firstCapNailedIt").value.trim(),
+          smashedIt: document.getElementById("firstCapSmashedIt").value.trim(),
+          confidence: Number(document.getElementById("firstCapConfidence").value)
+        },
+
+        firstHealthHabit: {
+          domain: document.getElementById("firstHealthDomain").value,
+          anchor: getResolvedAnchor("firstHealthAnchor", "firstHealthAnchorOther"),
+          anchorRaw: document.getElementById("firstHealthAnchor").value,
+          anchorOther: document.getElementById("firstHealthAnchorOther").value.trim(),
+          habit: document.getElementById("firstHealthHabit").value.trim(),
+          gotIt: document.getElementById("firstHealthGotIt").value.trim(),
+          nailedIt: document.getElementById("firstHealthNailedIt").value.trim(),
+          smashedIt: document.getElementById("firstHealthSmashedIt").value.trim(),
+          confidence: Number(document.getElementById("firstHealthConfidence").value)
+        },
+
+        commitment: {
+          principles: commitmentPrinciples,
+          signed: document.getElementById("commitmentSigned").value.trim()
+        },
+
+        habitUpdate: {
+          habitType: document.getElementById("updateHabitType").value,
+          domain: document.getElementById("updateDomain").value,
+          dateStarted: document.getElementById("updateDateStarted").value,
+          anchor: getResolvedAnchor("updateAnchor", "updateAnchorOther"),
+          anchorRaw: document.getElementById("updateAnchor").value,
+          anchorOther: document.getElementById("updateAnchorOther").value.trim(),
+          habit: document.getElementById("updateHabitFormula").value.trim(),
+          gotIt: document.getElementById("updateGotIt").value.trim(),
+          nailedIt: document.getElementById("updateNailedIt").value.trim(),
+          smashedIt: document.getElementById("updateSmashedIt").value.trim(),
+          personalNotes: document.getElementById("updatePersonalNotes").value.trim(),
+          confidence: Number(document.getElementById("updateConfidence").value)
+        },
+
+        reflections: {
+          startingToFeelEasier: document.getElementById("reflectionsEasier").value.trim(),
+          smallWins: document.getElementById("reflectionsSmallWins").value.trim(),
+          stillChallenging: document.getElementById("reflectionsChallenging").value.trim(),
+          questionsForNextSession: document.getElementById("reflectionsQuestions").value.trim()
+        },
+
+        journal: {
+          whatHappened: document.getElementById("journalWhatHappened").value.trim(),
+          whatNoticed: document.getElementById("journalWhatNoticed").value.trim(),
+          questionsForCoach: document.getElementById("journalQuestionsCoach").value.trim(),
+          whatWillTryNext: document.getElementById("journalTryNext").value.trim()
+        },
+
+        keepBuilding: {
+          capacity: document.getElementById("keepBuildingCapacity").value.trim(),
+          health: document.getElementById("keepBuildingHealth").value.trim(),
+          whyWorthContinuing: document.getElementById("keepBuildingWorthContinuing").value.trim(),
+          whatWouldMakePossible: document.getElementById("keepBuildingMakePossible").value.trim()
+        }
+      };
+    }
+
+    /**
+     * Flatten state into the exact column headers expected by Google Apps Script & CSV export.
+     */
+    function buildWebhookPayload(data) {
+      const wp = data.weeklyProgress || {};
+      const g1 = data.goals[0] || { whatToDo: "", whyMatters: "", bodyTrust: 5 };
+      const g2 = data.goals[1] || { whatToDo: "", whyMatters: "", bodyTrust: 5 };
+      const g3 = data.goals[2] || { whatToDo: "", whyMatters: "", bodyTrust: 5 };
+      const idx = data.activeForLifeIndex;
+      const cap = data.firstCapacityHabit;
+      const hlth = data.firstHealthHabit;
+      const upd = data.habitUpdate;
+      const ref = data.reflections;
+      const jrn = data.journal;
+      const kb = data.keepBuilding;
+
+      return {
+        "Submitted At": data.submittedAt,
+        "Session Mode": data.sessionMode,
+        "This plan belongs to (Coachee Name):": data.coacheeName,
+        "Coachee Email:": data.coacheeEmail,
+        "My coach:": data.coachName,
+        "Session / Entry Date:": data.sessionDate,
+        "What would you like to fill in today?": data.selectedStage,
+
+        "Cohort Start Date (Day 1):": wp.cohortStartDate || "",
+        "Program Week:": wp.programWeek || "",
+        "Program Week Number:": wp.programWeekNum ?? "",
+        "On how many days this week did you complete your capacity building habit?": wp.capacityHabitDays,
+        "On how many days this week did you complete your health building habit?": wp.healthHabitDays,
+        "Today, how much do you trust your body to achieve the goals that matter to you?": wp.bodyTrust,
+        "What went well this week?": wp.wentWell || "",
+        "What got in the way?": wp.gotInWay || "",
+        "What are you most proud of this week?": wp.mostProudOf || "",
+        "Is there anything you'd like help with?": wp.helpNeeded || "",
+        "Would you like to request a video coaching call this week?": wp.requestVideoCall || "",
+        "Can you give us an idea would you like to cover in our call?": wp.videoCallTopics || "",
+
+        "Goal 1: What I want to be able to do": g1.whatToDo,
+        "Goal 1: Why this matters to me": g1.whyMatters,
+        "Goal 1: Trust in my body right now (0-10)": g1.bodyTrust,
+
+        "Goal 2: What I want to be able to do": g2.whatToDo,
+        "Goal 2: Why this matters to me": g2.whyMatters,
+        "Goal 2: Trust in my body right now (0-10)": g2.bodyTrust,
+
+        "Goal 3: What I want to be able to do": g3.whatToDo,
+        "Goal 3: Why this matters to me": g3.whyMatters,
+        "Goal 3: Trust in my body right now (0-10)": g3.bodyTrust,
+
+        "Score (0-100): Balance": idx.balance,
+        "Score (0-100): Movement": idx.movement,
+        "Score (0-100): Leg Strength": idx.legStrength,
+        "Score (0-100): Grip": idx.gripStrength,
+        "Score (0-100): Stamina": idx.stamina,
+        "balanceScore": idx.balance,
+        "movementScore": idx.movement,
+        "legStrengthScore": idx.legStrength,
+        "gripScore": idx.gripStrength,
+        "gripStrengthScore": idx.gripStrength,
+        "staminaScore": idx.stamina,
+        "Check-In Milestone / Context:": idx.checkinMilestone,
+        "Brief Check-In Notes:": idx.checkinNotes,
+        "My Priority Domain(s)": idx.priorityDomains.join(", "),
+        "What I notice most about my physical capacity right now:": idx.noticeMost,
+        "The one thing I would most like to improve first is:": idx.improveFirst,
+
+        "Capacity Domain I am addressing:": cap.domain,
+        "Capacity Habit Anchor - After / While I...": cap.anchor,
+        "Capacity Habit - I will...": cap.habit,
+        "Capacity Success Ladder - GOT IT": cap.gotIt,
+        "Capacity Success Ladder - NAILED IT": cap.nailedIt,
+        "Capacity Success Ladder - SMASHED IT": cap.smashedIt,
+        "Confidence keeping Capacity habit going (0-10)": cap.confidence,
+
+        "Health Domain I am addressing:": hlth.domain,
+        "Health Habit Anchor - After / While I...": hlth.anchor,
+        "Health Habit - I will...": hlth.habit,
+        "Health Success Ladder - GOT IT": hlth.gotIt,
+        "Health Success Ladder - NAILED IT": hlth.nailedIt,
+        "Health Success Ladder - SMASHED IT": hlth.smashedIt,
+        "Confidence keeping Health habit going (0-10)": hlth.confidence,
+
+        "I commit to the following principles:": data.commitment.principles.join(", "),
+        "Signed:": data.commitment.signed,
+
+        "Habit Type:": upd.habitType,
+        "Domain:": upd.domain,
+        "Date Habit Started:": upd.dateStarted,
+        "Habit Anchor - After / While I...": upd.anchor,
+        "My Habit - I will...": upd.habit,
+        "Success Ladder - GOT IT": upd.gotIt,
+        "Success Ladder - NAILED IT": upd.nailedIt,
+        "Success Ladder - SMASHED IT": upd.smashedIt,
+        "My Personal Notes & Things to Remember:": upd.personalNotes,
+        "How confident do I feel about keeping this habit going? (0-10)": upd.confidence,
+
+        "Things that are starting to feel easier:": ref.startingToFeelEasier,
+        "Small wins I have noticed in my day-to-day life:": ref.smallWins,
+        "Things I am still finding challenging:": ref.stillChallenging,
+        "Questions or ideas I want to bring to my next coaching session:": ref.questionsForNextSession,
+
+        "What happened?": jrn.whatHappened,
+        "What did I notice?": jrn.whatNoticed,
+        "Questions for my coach:": jrn.questionsForCoach,
+        "What will I try next?": jrn.whatWillTryNext,
+
+        "What I want to keep building - Capacity:": kb.capacity,
+        "What I want to keep building - Health:": kb.health,
+        "Why is it worth continuing?": kb.whyWorthContinuing,
+        "What would moving Back From The Edge make possible for me?": kb.whatWouldMakePossible,
+
+        "Coach Live Session Notes:": data.coachLiveNotes,
+        "Coach Prompts & Follow-Up Questions:": data.coachPrompts
+      };
+    }
+
+    /**
+     * Restore a saved state object back into all form inputs.
+     */
+    function applyFormData(data) {
+      if (!data || typeof data !== "object") return;
+
+      document.getElementById("coacheeName").value = data.coacheeName || "";
+      document.getElementById("coacheeEmail").value = data.coacheeEmail || "";
+      document.getElementById("coachName").value = data.coachName || "";
+      document.getElementById("sessionDate").value = data.sessionDate || getTodayDateString();
+      document.getElementById("webhookUrl").value = data.webhookUrl || DEFAULT_WEBHOOK_URL;
+      document.getElementById("coachLiveNotes").value = data.coachLiveNotes || "";
+      document.getElementById("coachPrompts").value = data.coachPrompts || "";
+
+      // Weekly Progress Report
+      const wp = data.weeklyProgress || {};
+      manualWeekOverride = Boolean(data.manualWeekOverride);
+      if (document.getElementById("cohortStartDate")) {
+        document.getElementById("cohortStartDate").value = wp.cohortStartDate || "";
+        setCohortStartDateLocked(Boolean(wp.cohortStartDate));
+      }
+      if (document.getElementById("weeklyCapacityDays")) {
+        document.getElementById("weeklyCapacityDays").value = wp.capacityHabitDays !== undefined ? String(wp.capacityHabitDays) : "";
+        updateDaysBadge("weeklyCapacityDays", "weeklyCapacityDaysBadge");
+      }
+      if (document.getElementById("weeklyHealthDays")) {
+        document.getElementById("weeklyHealthDays").value = wp.healthHabitDays !== undefined ? String(wp.healthHabitDays) : "";
+        updateDaysBadge("weeklyHealthDays", "weeklyHealthDaysBadge");
+      }
+      if (document.getElementById("weeklyBodyTrust")) {
+        const trustVal = wp.bodyTrust !== undefined ? wp.bodyTrust : 5;
+        document.getElementById("weeklyBodyTrust").value = trustVal;
+        updateSliderBadge("weeklyBodyTrust", "weeklyBodyTrustBadge");
+      }
+      if (document.getElementById("weeklyWentWell")) document.getElementById("weeklyWentWell").value = wp.wentWell || "";
+      if (document.getElementById("weeklyGotInWay")) document.getElementById("weeklyGotInWay").value = wp.gotInWay || "";
+      if (document.getElementById("weeklyMostProudOf")) document.getElementById("weeklyMostProudOf").value = wp.mostProudOf || "";
+      if (document.getElementById("weeklyHelpNeeded")) document.getElementById("weeklyHelpNeeded").value = wp.helpNeeded || "";
+      if (document.getElementById("videoCallTopics")) document.getElementById("videoCallTopics").value = wp.videoCallTopics || "";
+      setVideoCallRequest(wp.requestVideoCall || "");
+
+      if (wp.programWeek && document.getElementById("programWeekSelect")) {
+        const ws = document.getElementById("programWeekSelect");
+        const exists = Array.from(ws.options).some((o) => o.value === wp.programWeek);
+        if (!exists) {
+          const opt = document.createElement("option");
+          opt.value = wp.programWeek;
+          opt.textContent = wp.programWeek;
+          ws.appendChild(opt);
+        }
+        ws.value = wp.programWeek;
+      }
+      recalculateProgramWeek(false);
+
+      if (data.sessionMode) {
+        setSessionMode(data.sessionMode);
+      }
+
+      const showAllToggle = document.getElementById("showAllSectionsToggle");
+      if (showAllToggle) {
+        showAllToggle.checked = Boolean(data.showAllSections);
+      }
+
+      if (data.selectedStage && STAGES.includes(data.selectedStage)) {
+        handleStageChange(data.selectedStage);
+      } else {
+        handleStageChange(STAGES[0]);
+      }
+
+      // Goals 1-3
+      [1, 2, 3].forEach((g, i) => {
+        const goalObj = (data.goals && data.goals[i]) || {};
+        document.getElementById(`goal${g}_what`).value = goalObj.whatToDo || "";
+        document.getElementById(`goal${g}_why`).value = goalObj.whyMatters || "";
+        const trustVal = goalObj.bodyTrust !== undefined ? goalObj.bodyTrust : 5;
+        document.getElementById(`goal${g}_trust`).value = trustVal;
+        updateSliderBadge(`goal${g}_trust`, `goal${g}_trustBadge`);
+      });
+
+      // Active For Life Index
+      const idx = data.activeForLifeIndex || {};
+      CAPACITY_DOMAINS.forEach((d) => {
+        const val = idx[d.key] !== undefined && idx[d.key] !== "" ? String(idx[d.key]) : "";
+        ["", "checkin_"].forEach((pfx) => {
+          const nEl = document.getElementById(`${pfx}scoreNum_${d.key}`);
+          const rEl = document.getElementById(`${pfx}scoreRange_${d.key}`);
+          if (nEl) nEl.value = val;
+          if (rEl) rEl.value = val !== "" ? Number(val) : 50;
+        });
+      });
+
+      const selectedPriorities = Array.isArray(idx.priorityDomains) ? idx.priorityDomains : [];
+      document.querySelectorAll('input[name="priorityDomains"], input[name="checkinPriorityDomains"]').forEach((cb) => {
+        cb.checked = selectedPriorities.includes(cb.value);
+      });
+
+      document.getElementById("capacityNoticeMost").value = idx.noticeMost || "";
+      document.getElementById("capacityImproveFirst").value = idx.improveFirst || "";
+      if (idx.checkinMilestoneRaw) {
+        document.getElementById("checkinMilestone").value = idx.checkinMilestoneRaw;
+      }
+      document.getElementById("checkinMilestoneOther").value = idx.checkinMilestoneOther || "";
+      toggleCheckinMilestoneOther();
+      document.getElementById("checkinNotes").value = idx.checkinNotes || "";
+
+      // First Capacity Habit
+      const cap = data.firstCapacityHabit || {};
+      if (cap.domain) document.getElementById("firstCapDomain").value = cap.domain;
+      if (cap.anchorRaw) document.getElementById("firstCapAnchor").value = cap.anchorRaw;
+      document.getElementById("firstCapAnchorOther").value = cap.anchorOther || "";
+      toggleOtherAnchorInput("firstCapAnchor", "firstCapAnchorOtherWrap");
+      document.getElementById("firstCapHabit").value = cap.habit || "";
+      document.getElementById("firstCapGotIt").value = cap.gotIt || "";
+      document.getElementById("firstCapNailedIt").value = cap.nailedIt || "";
+      document.getElementById("firstCapSmashedIt").value = cap.smashedIt || "";
+      document.getElementById("firstCapConfidence").value = cap.confidence !== undefined ? cap.confidence : 7;
+      updateSliderBadge("firstCapConfidence", "firstCapConfidenceBadge");
+
+      // First Health Habit
+      const hlth = data.firstHealthHabit || {};
+      if (hlth.domain) document.getElementById("firstHealthDomain").value = hlth.domain;
+      if (hlth.anchorRaw) document.getElementById("firstHealthAnchor").value = hlth.anchorRaw;
+      document.getElementById("firstHealthAnchorOther").value = hlth.anchorOther || "";
+      toggleOtherAnchorInput("firstHealthAnchor", "firstHealthAnchorOtherWrap");
+      document.getElementById("firstHealthHabit").value = hlth.habit || "";
+      document.getElementById("firstHealthGotIt").value = hlth.gotIt || "";
+      document.getElementById("firstHealthNailedIt").value = hlth.nailedIt || "";
+      document.getElementById("firstHealthSmashedIt").value = hlth.smashedIt || "";
+      document.getElementById("firstHealthConfidence").value = hlth.confidence !== undefined ? hlth.confidence : 7;
+      updateSliderBadge("firstHealthConfidence", "firstHealthConfidenceBadge");
+
+      // Commitment
+      const comm = data.commitment || {};
+      const selectedPrinciples = Array.isArray(comm.principles) ? comm.principles : [];
+      document.querySelectorAll('input[name="commitmentPrinciples"]').forEach((cb) => {
+        cb.checked = selectedPrinciples.includes(cb.value);
+      });
+      document.getElementById("commitmentSigned").value = comm.signed || "";
+
+      // Habit Update Template
+      const upd = data.habitUpdate || {};
+      document.getElementById("updateHabitType").value = upd.habitType || "";
+      if (upd.domain) document.getElementById("updateDomain").value = upd.domain;
+      document.getElementById("updateDateStarted").value = upd.dateStarted || "";
+      if (upd.anchorRaw) document.getElementById("updateAnchor").value = upd.anchorRaw;
+      document.getElementById("updateAnchorOther").value = upd.anchorOther || "";
+      toggleOtherAnchorInput("updateAnchor", "updateAnchorOtherWrap");
+      document.getElementById("updateHabitFormula").value = upd.habit || "";
+      document.getElementById("updateGotIt").value = upd.gotIt || "";
+      document.getElementById("updateNailedIt").value = upd.nailedIt || "";
+      document.getElementById("updateSmashedIt").value = upd.smashedIt || "";
+      document.getElementById("updatePersonalNotes").value = upd.personalNotes || "";
+      document.getElementById("updateConfidence").value = upd.confidence !== undefined ? upd.confidence : 7;
+      updateSliderBadge("updateConfidence", "updateConfidenceBadge");
+
+      // Reflections
+      const ref = data.reflections || {};
+      document.getElementById("reflectionsEasier").value = ref.startingToFeelEasier || "";
+      document.getElementById("reflectionsSmallWins").value = ref.smallWins || "";
+      document.getElementById("reflectionsChallenging").value = ref.stillChallenging || "";
+      document.getElementById("reflectionsQuestions").value = ref.questionsForNextSession || "";
+
+      // Journal
+      const jrn = data.journal || {};
+      document.getElementById("journalWhatHappened").value = jrn.whatHappened || "";
+      document.getElementById("journalWhatNoticed").value = jrn.whatNoticed || "";
+      document.getElementById("journalQuestionsCoach").value = jrn.questionsForCoach || "";
+      document.getElementById("journalTryNext").value = jrn.whatWillTryNext || "";
+
+      // Keep Building
+      const kb = data.keepBuilding || {};
+      document.getElementById("keepBuildingCapacity").value = kb.capacity || "";
+      document.getElementById("keepBuildingHealth").value = kb.health || "";
+      document.getElementById("keepBuildingWorthContinuing").value = kb.whyWorthContinuing || "";
+      document.getElementById("keepBuildingMakePossible").value = kb.whatWouldMakePossible || "";
+    }
+
+    function saveDraftToStorage() {
+      try {
+        const data = collectFormData();
+        localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(data));
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function loadDraftFromStorage() {
+      document.getElementById("sessionDate").value = getTodayDateString();
+      document.getElementById("webhookUrl").value = DEFAULT_WEBHOOK_URL;
+      try {
+        const raw = localStorage.getItem(STORAGE_DRAFT_KEY);
+        if (raw) {
+          applyFormData(JSON.parse(raw));
+          return;
+        }
+      } catch (err) {
+        // Ignore parse errors
+      }
+      recalculateProgramWeek(true);
+      handleStageChange(STAGES[0]);
+      setSessionMode("Coachee Typing");
+    }
+
+    let pendingResetConfirm = false;
+    let resetConfirmTimer = null;
+
+    function confirmResetForm() {
+      if (!pendingResetConfirm) {
+        pendingResetConfirm = true;
+        setStatus("Click 'Reset Form' again within 5 seconds to clear all fields on this device.", "warn");
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          pendingResetConfirm = false;
+          setStatus("Reset cancelled. Your draft is intact.", "info");
+        }, 5000);
+        return;
+      }
+
+      pendingResetConfirm = false;
+      clearTimeout(resetConfirmTimer);
+      localStorage.removeItem(STORAGE_DRAFT_KEY);
+      document.querySelectorAll("#workbookView input[type='text'], #workbookView textarea").forEach((el) => {
+        el.value = "";
+      });
+      document.querySelectorAll("#workbookView input[type='number']").forEach((el) => {
+        el.value = "";
+      });
+      document.querySelectorAll("#workbookView input[type='checkbox']").forEach((el) => {
+        el.checked = false;
+      });
+      document.getElementById("sessionDate").value = getTodayDateString();
+      document.getElementById("updateDateStarted").value = "";
+      if (document.getElementById("weeklyCapacityDays")) {
+        document.getElementById("weeklyCapacityDays").value = "";
+        updateDaysBadge("weeklyCapacityDays", "weeklyCapacityDaysBadge");
+      }
+      if (document.getElementById("weeklyHealthDays")) {
+        document.getElementById("weeklyHealthDays").value = "";
+        updateDaysBadge("weeklyHealthDays", "weeklyHealthDaysBadge");
+      }
+      if (document.getElementById("weeklyBodyTrust")) {
+        document.getElementById("weeklyBodyTrust").value = 5;
+        updateSliderBadge("weeklyBodyTrust", "weeklyBodyTrustBadge");
+      }
+      manualWeekOverride = false;
+      setVideoCallRequest("");
+      setCohortStartDateLocked(false);
+      recalculateProgramWeek(true);
+      [1, 2, 3].forEach((g) => {
+        document.getElementById(`goal${g}_trust`).value = 5;
+        updateSliderBadge(`goal${g}_trust`, `goal${g}_trustBadge`);
+      });
+      CAPACITY_DOMAINS.forEach((d) => {
+        ["", "checkin_"].forEach((pfx) => {
+          const rEl = document.getElementById(`${pfx}scoreRange_${d.key}`);
+          if (rEl) rEl.value = 50;
+        });
+      });
+      ["firstCapConfidence", "firstHealthConfidence", "updateConfidence"].forEach((id) => {
+        document.getElementById(id).value = 7;
+        updateSliderBadge(id, `${id}Badge`);
+      });
+      handleStageChange(STAGES[0]);
+      renderSummaryView();
+      setStatus("Form cleared. Ready for a fresh entry.", "info");
+    }
+
+    async function testWebhookConnection() {
+      const url = (document.getElementById("webhookUrl").value || DEFAULT_WEBHOOK_URL).trim();
+      if (!url) {
+        setStatus("Please enter a webhook URL first.", "warn");
+        return;
+      }
+      setStatus("Testing connection to Google Apps Script webhook...", "sending");
+      try {
+        const res = await fetch(url, { method: "GET", cache: "no-store" });
+        if (!res.ok) {
+          setStatus(`Webhook returned HTTP ${res.status}. Check deployment access ('Anyone') and version.`, "warn");
+          return;
+        }
+        const json = await res.json();
+        if (json && json.status === "ok") {
+          setStatus("Connected! Webhook is active and ready to receive submissions.", "success");
+        } else {
+          setStatus("Webhook responded, but returned an unexpected status.", "warn");
+        }
+      } catch (err) {
+        setStatus("Test request was blocked or timed out—redeploy Apps Script as 'New version' ('Anyone') or test with 'Send to Coach'.", "warn");
+      }
+    }
+
+    function resetWebhookUrl() {
+      document.getElementById("webhookUrl").value = DEFAULT_WEBHOOK_URL;
+      saveDraftToStorage();
+      setStatus("Restored default Google Apps Script webhook URL.", "info");
+    }
+
+    /**
+     * Render clean read-only Summary View.
+     */
+    function renderSummaryView() {
+      const container = document.getElementById("summaryContent");
+      if (!container) return;
+
+      const d = collectFormData();
+      const wp = d.weeklyProgress || {};
+      const idx = d.activeForLifeIndex;
+      const cap = d.firstCapacityHabit;
+      const hlth = d.firstHealthHabit;
+      const upd = d.habitUpdate;
+      const ref = d.reflections;
+      const jrn = d.journal;
+      const kb = d.keepBuilding;
+
+      const scoresHtml = CAPACITY_DOMAINS.map((dom) => {
+        const val = idx[dom.key];
+        const displayVal = val !== "" && val !== undefined ? `${val} / 100` : "Not scored";
+        return `
+          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5 text-center">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">${escapeHtml(dom.label)}</div>
+            <div class="text-lg font-bold text-[#1e3a5f] mt-1">${escapeHtml(displayVal)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const goalsHtml = d.goals.map((g, i) => `
+        <div class="rounded-xl border border-stone-200 p-4 space-y-1.5 text-sm text-slate-700">
+          <h4 class="font-bold text-[#1e3a5f]">Goal ${i + 1}</h4>
+          <p><strong>What I want to be able to do:</strong> ${escapeHtml(g.whatToDo || "—")}</p>
+          <p><strong>Why this matters to me:</strong> ${escapeHtml(g.whyMatters || "—")}</p>
+          <p><strong>Trust in my body right now:</strong> ${g.bodyTrust} / 10</p>
+        </div>
+      `).join("");
+
+      let historyHtml = `<p class="text-sm text-slate-500">No submissions sent from this browser yet.</p>`;
+      try {
+        const rawHist = localStorage.getItem(STORAGE_HISTORY_KEY);
+        const hist = rawHist ? JSON.parse(rawHist) : [];
+        if (hist.length > 0) {
+          historyHtml = `
+            <div class="divide-y divide-stone-100 rounded-xl border border-stone-200 overflow-hidden">
+              ${hist.slice(0, 8).map((item) => `
+                <div class="px-4 py-2.5 bg-white flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                  <div>
+                    <span class="font-semibold text-slate-900">${escapeHtml(item.coacheeName || "Coachee")}</span>
+                    <span class="text-slate-500"> &bull; ${escapeHtml(item.selectedStage || "")} (${escapeHtml(item.sessionDate || "")})</span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">
+                    ${escapeHtml(item.statusLabel || "Saved")}
+                  </span>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+
+      container.innerHTML = `
+        <!-- Session Info -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5">
+            <div class="text-xs font-semibold text-slate-500">Coachee</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">${escapeHtml(d.coacheeName || "—")}</div>
+            <div class="text-xs text-slate-500 mt-0.5 truncate">${escapeHtml(d.coacheeEmail || "No email entered")}</div>
+          </div>
+          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5">
+            <div class="text-xs font-semibold text-slate-500">Coach</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">${escapeHtml(d.coachName || "—")}</div>
+          </div>
+          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5">
+            <div class="text-xs font-semibold text-slate-500">Session / Entry Date</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">${escapeHtml(d.sessionDate || "—")}</div>
+          </div>
+          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5">
+            <div class="text-xs font-semibold text-slate-500">Active Section &amp; Mode</div>
+            <div class="text-sm font-bold text-teal-900 mt-0.5">${escapeHtml(d.selectedStage)}</div>
+            <div class="text-xs text-slate-600">${escapeHtml(d.sessionMode)}</div>
+          </div>
+        </div>
+
+        <!-- Weekly Progress Report -->
+        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-2 text-sm text-slate-700">
+          <h3 class="text-base font-bold text-[#1e3a5f]">Weekly Progress Report</h3>
+          <p><strong>Cohort Start Date (Day 1):</strong> ${escapeHtml(wp.cohortStartDate || "—")} &bull; <strong>Program Week:</strong> ${escapeHtml(wp.programWeek || "—")}</p>
+          <p><strong>Capacity Building Habit Days:</strong> ${wp.capacityHabitDays !== "" ? `${escapeHtml(String(wp.capacityHabitDays))} / 7` : "—"} &bull; <strong>Health Building Habit Days:</strong> ${wp.healthHabitDays !== "" ? `${escapeHtml(String(wp.healthHabitDays))} / 7` : "—"} &bull; <strong>Body Trust Today:</strong> ${wp.bodyTrust} / 10</p>
+          <p><strong>What went well this week:</strong> ${escapeHtml(wp.wentWell || "—")}</p>
+          <p><strong>What got in the way:</strong> ${escapeHtml(wp.gotInWay || "—")}</p>
+          <p><strong>What are you most proud of this week:</strong> ${escapeHtml(wp.mostProudOf || "—")}</p>
+          <p><strong>Is there anything you'd like help with:</strong> ${escapeHtml(wp.helpNeeded || "—")}</p>
+          <p><strong>Request a video coaching call this week:</strong> ${escapeHtml(wp.requestVideoCall || "—")}</p>
+          ${wp.requestVideoCall === "Yes" ? `<p><strong>Topics to cover in call:</strong> ${escapeHtml(wp.videoCallTopics || "—")}</p>` : ""}
+        </div>
+
+        <!-- Future Goals -->
+        <div class="space-y-3">
+          <h3 class="text-base font-bold text-[#1e3a5f]">My Future Goals</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">${goalsHtml}</div>
+        </div>
+
+        <!-- Active For Life Index -->
+        <div class="space-y-3">
+          <h3 class="text-base font-bold text-[#1e3a5f]">My Active For Life Index (0–100 per Domain)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">${scoresHtml}</div>
+          <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-1.5 text-sm text-slate-700">
+            <p><strong>Check-In Milestone / Context:</strong> ${escapeHtml(idx.checkinMilestone || "—")}</p>
+            <p><strong>My Priority Domain(s):</strong> ${escapeHtml(idx.priorityDomains.join(", ") || "None selected")}</p>
+            <p><strong>Brief Check-In Notes:</strong> ${escapeHtml(idx.checkinNotes || "—")}</p>
+            <p><strong>What I notice most about my physical capacity right now:</strong> ${escapeHtml(idx.noticeMost || "—")}</p>
+            <p><strong>The one thing I would most like to improve first is:</strong> ${escapeHtml(idx.improveFirst || "—")}</p>
+          </div>
+
+          <div class="rounded-xl border border-stone-200 p-4">
+            <h4 class="text-sm font-bold text-[#1e3a5f] mb-2.5">My Score History on This Device</h4>
+            <div class="overflow-x-auto">
+              ${buildScoreHistoryTableHtml(getLocalScoreHistory())}
+            </div>
+          </div>
+        </div>
+
+        <!-- First Capacity & First Health Habits -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-stone-200 p-4 space-y-2 text-sm text-slate-700">
+            <h3 class="text-base font-bold text-[#1e3a5f]">My First Capacity Building Habit</h3>
+            <p><strong>Domain:</strong> ${escapeHtml(cap.domain)}</p>
+            <p><strong>Anchor:</strong> ${escapeHtml(cap.anchor)}</p>
+            <p><strong>I will:</strong> ${escapeHtml(cap.habit || "—")}</p>
+            <p><strong>GOT IT:</strong> ${escapeHtml(cap.gotIt || "—")}</p>
+            <p><strong>NAILED IT:</strong> ${escapeHtml(cap.nailedIt || "—")}</p>
+            <p><strong>SMASHED IT:</strong> ${escapeHtml(cap.smashedIt || "—")}</p>
+            <p><strong>Confidence:</strong> ${cap.confidence} / 10</p>
+          </div>
+
+          <div class="rounded-xl border border-stone-200 p-4 space-y-2 text-sm text-slate-700">
+            <h3 class="text-base font-bold text-[#1e3a5f]">My First Health Building Habit</h3>
+            <p><strong>Domain:</strong> ${escapeHtml(hlth.domain)}</p>
+            <p><strong>Anchor:</strong> ${escapeHtml(hlth.anchor)}</p>
+            <p><strong>I will:</strong> ${escapeHtml(hlth.habit || "—")}</p>
+            <p><strong>GOT IT:</strong> ${escapeHtml(hlth.gotIt || "—")}</p>
+            <p><strong>NAILED IT:</strong> ${escapeHtml(hlth.nailedIt || "—")}</p>
+            <p><strong>SMASHED IT:</strong> ${escapeHtml(hlth.smashedIt || "—")}</p>
+            <p><strong>Confidence:</strong> ${hlth.confidence} / 10</p>
+          </div>
+        </div>
+
+        <!-- Commitment -->
+        <div class="rounded-xl border border-stone-200 p-4 space-y-1.5 text-sm text-slate-700">
+          <h3 class="text-base font-bold text-[#1e3a5f]">My Active for Life Commitment</h3>
+          <p><strong>Principles Committed:</strong> ${escapeHtml(d.commitment.principles.join(" • ") || "None checked yet")}</p>
+          <p><strong>Signed:</strong> ${escapeHtml(d.commitment.signed || "—")}</p>
+        </div>
+
+        <!-- Habit Update Template -->
+        <div class="rounded-xl border border-stone-200 p-4 space-y-2 text-sm text-slate-700">
+          <h3 class="text-base font-bold text-[#1e3a5f]">My Habit Update Template</h3>
+          <p><strong>Habit Type:</strong> ${escapeHtml(upd.habitType || "—")} &bull; <strong>Domain:</strong> ${escapeHtml(upd.domain || "—")} &bull; <strong>Started:</strong> ${escapeHtml(upd.dateStarted || "—")}</p>
+          <p><strong>Anchor:</strong> ${escapeHtml(upd.anchor || "—")}</p>
+          <p><strong>My Habit - I will:</strong> ${escapeHtml(upd.habit || "—")}</p>
+          <p><strong>GOT IT:</strong> ${escapeHtml(upd.gotIt || "—")} &bull; <strong>NAILED IT:</strong> ${escapeHtml(upd.nailedIt || "—")} &bull; <strong>SMASHED IT:</strong> ${escapeHtml(upd.smashedIt || "—")}</p>
+          <p><strong>Personal Notes:</strong> ${escapeHtml(upd.personalNotes || "—")}</p>
+          <p><strong>Confidence:</strong> ${upd.confidence} / 10</p>
+        </div>
+
+        <!-- Reflections, Journal & Keep Building -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-stone-200 p-4 space-y-2 text-sm text-slate-700">
+            <h3 class="text-base font-bold text-[#1e3a5f]">Progress &amp; Reflections</h3>
+            <p><strong>Starting to feel easier:</strong> ${escapeHtml(ref.startingToFeelEasier || "—")}</p>
+            <p><strong>Small wins:</strong> ${escapeHtml(ref.smallWins || "—")}</p>
+            <p><strong>Still challenging:</strong> ${escapeHtml(ref.stillChallenging || "—")}</p>
+            <p><strong>Questions/ideas for session:</strong> ${escapeHtml(ref.questionsForNextSession || "—")}</p>
+          </div>
+
+          <div class="rounded-xl border border-stone-200 p-4 space-y-2 text-sm text-slate-700">
+            <h3 class="text-base font-bold text-[#1e3a5f]">Coaching Journal</h3>
+            <p><strong>What happened:</strong> ${escapeHtml(jrn.whatHappened || "—")}</p>
+            <p><strong>What I noticed:</strong> ${escapeHtml(jrn.whatNoticed || "—")}</p>
+            <p><strong>Questions for coach:</strong> ${escapeHtml(jrn.questionsForCoach || "—")}</p>
+            <p><strong>What I will try next:</strong> ${escapeHtml(jrn.whatWillTryNext || "—")}</p>
+          </div>
+
+          <div class="rounded-xl border border-stone-200 p-4 space-y-2 text-sm text-slate-700">
+            <h3 class="text-base font-bold text-[#1e3a5f]">Keep Building</h3>
+            <p><strong>Keep building - Capacity:</strong> ${escapeHtml(kb.capacity || "—")}</p>
+            <p><strong>Keep building - Health:</strong> ${escapeHtml(kb.health || "—")}</p>
+            <p><strong>Why worth continuing:</strong> ${escapeHtml(kb.whyWorthContinuing || "—")}</p>
+            <p><strong>What moving Back From The Edge makes possible:</strong> ${escapeHtml(kb.whatWouldMakePossible || "—")}</p>
+          </div>
+        </div>
+
+        <!-- Submission History -->
+        <div>
+          <h3 class="text-base font-bold text-[#1e3a5f] mb-2.5">Recent Sends on This Device</h3>
+          ${historyHtml}
+        </div>
+      `;
+    }
+
+    /**
+     * Export CSV, JSON Backup, and Load JSON Backup.
+     */
+    function downloadCSV() {
+      const flat = buildWebhookPayload(collectFormData());
+      const headers = Object.keys(flat);
+      const values = Object.values(flat);
+      const csv = `${headers.map(escapeCsvValue).join(",")}\n${values.map(escapeCsvValue).join(",")}\n`;
+      const nameSlug = (flat["This plan belongs to (Coachee Name):"] || "plan")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-");
+      triggerDownload(
+        new Blob([csv], { type: "text/csv;charset=utf-8;" }),
+        `my-active-for-life-${nameSlug}-${flat["Session / Entry Date:"] || "export"}.csv`
+      );
+      setStatus("Downloaded CSV export.", "success");
+    }
+
+    function downloadJSONBackup() {
+      const data = collectFormData();
+      const nameSlug = (data.coacheeName || "plan").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      triggerDownload(
+        new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+        `my-active-for-life-${nameSlug}-${data.sessionDate || "backup"}.json`
+      );
+      setStatus("Downloaded JSON backup.", "success");
+    }
+
+    function loadJSONBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          applyFormData(parsed);
+          saveDraftToStorage();
+          renderSummaryView();
+          setStatus("JSON backup loaded into your workbook.", "success");
+        } catch (err) {
+          setStatus("Could not read that JSON file—please make sure it is a valid plan backup.", "error");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /**
+     * Status banner helper (updates both desktop and sticky mobile status bar).
+     */
+    function setStatus(message, type) {
+      const statusText = document.getElementById("statusText");
+      const statusDot = document.getElementById("statusDot");
+      const statusBanner = document.getElementById("statusBanner");
+      const mobileText = document.getElementById("mobileStatusText");
+      const mobileDot = document.getElementById("mobileStatusDot");
+
+      if (statusText) statusText.textContent = message;
+      if (mobileText) mobileText.textContent = message;
+
+      if (statusBanner && statusDot) {
+        statusBanner.className = "flex items-center gap-2.5 text-sm rounded-xl px-3.5 py-2.5 border ";
+        if (type === "success") {
+          statusBanner.className += "bg-emerald-50 text-emerald-900 border-emerald-200";
+          statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0";
+          if (mobileDot) mobileDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0";
+        } else if (type === "sending") {
+          statusBanner.className += "bg-sky-50 text-sky-900 border-sky-200";
+          statusDot.className = "w-2.5 h-2.5 rounded-full bg-sky-600 animate-pulse shrink-0";
+          if (mobileDot) mobileDot.className = "w-2.5 h-2.5 rounded-full bg-sky-600 animate-pulse shrink-0";
+        } else if (type === "warn") {
+          statusBanner.className += "bg-amber-50 text-amber-950 border-amber-200";
+          statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0";
+          if (mobileDot) mobileDot.className = "w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0";
+        } else if (type === "error") {
+          statusBanner.className += "bg-rose-50 text-rose-950 border-rose-200";
+          statusDot.className = "w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0";
+          if (mobileDot) mobileDot.className = "w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0";
+        } else {
+          statusBanner.className += "bg-stone-50 text-slate-700 border-stone-200/80";
+          statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0";
+          if (mobileDot) mobileDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0";
+        }
+      }
+    }
+
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeCsvValue(val) {
+      return `"${String(val ?? "").replace(/"/g, '""')}"`;
+    }
+
+    function bindAutoSave() {
+      const workbook = document.getElementById("workbookView");
+      workbook.addEventListener("input", saveDraftToStorage);
+      workbook.addEventListener("change", saveDraftToStorage);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      buildDynamicSections();
+      loadDraftFromStorage();
+      bindAutoSave();
+      renderScoreHistoryTables();
+      renderSummaryView();
+    });
+  </script>
+</body>
+</html>
